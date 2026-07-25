@@ -1,0 +1,5 @@
+# DaveAI deployment sources are verified and deployed byte-for-byte.
+vps/daveai-ui-v6.html text eol=lf
+vps/patches/agent-runtime-completion-20260724-src/daveai-ui-v6.html text eol=lf
+vps/assets/daveai-v6.css text eol=lf
+vps/patches/*.sh text eol=lf
