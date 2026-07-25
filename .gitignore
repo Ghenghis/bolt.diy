@@ -74,6 +74,9 @@ vps/artifacts/
 *.rar
 Dockerfile.backup
 
+# Local agent governance runtime state
+.kilo/governance.json
+
 Modelfile
 modelfiles
 
