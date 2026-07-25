@@ -4823,9 +4823,11 @@
       list.innerHTML = chatHistory.slice(-50).map((h, i) => {
         const ts = h.ts.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
         const col = h.role === 'user' ? '#60a5fa' : '#94a3b8';
-        const clickable = h.role === 'user' ? `cursor:pointer;` : '';
-        const onclick = h.role === 'user' ? `onclick="replayHistory(${i})"` : '';
-        return `<div style="padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.04);${clickable}" ${onclick} title="${h.role === 'user' ? 'Click to replay' : ''}">
+        const clickableStyle = h.role === 'user' ? 'cursor:pointer;' : '';
+        const interactionAttributes = h.role === 'user'
+          ? `role="button" tabindex="0" aria-label="Replay prompt: ${escHtml(h.text)}" onclick="replayHistory(${i})" onkeydown="activateOnKeyboard(event)" title="Replay this prompt"`
+          : '';
+        return `<div style="padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.04);${clickableStyle}" ${interactionAttributes}>
       <div style="display:flex;justify-content:space-between;margin-bottom:1px">
         <span style="font-size:9px;color:${col};text-transform:uppercase;letter-spacing:.06em">${h.role}</span>
         <span style="font-size:9px;color:var(--t3)">${ts}</span>
@@ -4855,9 +4857,11 @@
         const col = h.role === 'user' ? '#60a5fa' : '#94a3b8';
         const safe = escHtml(h.text);
         const snippet = lq ? safe.replace(new RegExp('(' + escHtml(lq).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark style="background:#FCD34D33;color:#FCD34D;border-radius:2px">$1</mark>') : safe;
-        const clickable = h.role === 'user' ? 'cursor:pointer;' : '';
-        const onclick = h.role === 'user' ? ' onclick="replayHistoryAbs(' + idx + ')"' : '';
-        return '<div style="padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.04);' + clickable + '"' + onclick + ' title="' + (h.role === 'user' ? 'Click to replay' : '') + '">'
+        const clickableStyle = h.role === 'user' ? 'cursor:pointer;' : '';
+        const interactionAttributes = h.role === 'user'
+          ? ' role="button" tabindex="0" aria-label="Replay prompt: ' + safe + '" onclick="replayHistoryAbs(' + idx + ')" onkeydown="activateOnKeyboard(event)" title="Replay this prompt"'
+          : '';
+        return '<div style="padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.04);' + clickableStyle + '"' + interactionAttributes + '>'
           + '<div style="display:flex;justify-content:space-between;margin-bottom:1px">'
           + '<span style="font-size:9px;color:' + col + ';text-transform:uppercase;letter-spacing:.06em">' + h.role + '</span>'
           + '<span style="font-size:9px;color:var(--t3)">' + ts + '</span></div>'

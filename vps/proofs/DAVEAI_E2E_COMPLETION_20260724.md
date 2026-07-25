@@ -3,11 +3,11 @@
 - Date: 2026-07-25
 - Production: https://daveai.tech/
 - Brain: healthy, version 4.0.0
-- Canonical UI source SHA-256: `a9dc0ebfb1e6e87f62329e642892e674a573bdddd70f8a0d5fd3408b826e3cff`
+- Canonical UI source SHA-256: `141ab2238f0d487ec434fe68dbc16e0e0403ed237cb133ac229688bca7e4b71e`
 - Canonical CSS source SHA-256: `bca841c9633c7ef3420865fbdf41872ef4cd4130f71004842aa084b4f2246392`
-- Last verified production UI SHA-256: `a9dc0ebfb1e6e87f62329e642892e674a573bdddd70f8a0d5fd3408b826e3cff`
+- Last verified production UI SHA-256: `141ab2238f0d487ec434fe68dbc16e0e0403ed237cb133ac229688bca7e4b71e`
 - Last verified production CSS SHA-256: `bca841c9633c7ef3420865fbdf41872ef4cd4130f71004842aa084b4f2246392`
-- Accessibility deployment backup: `/opt/daveai/backups/20260725T104457Z-accessibility-contract`
+- Accessibility deployment backup: `/opt/daveai/backups/20260725T120104Z-runtime-history-a11y`
 
 ## Outcome
 
@@ -22,6 +22,11 @@ live runtime tools and four agents: Supervisor, Coder, Asset, and QA.
 The production UI is byte-identical to both canonical repository copies. The
 accessibility follow-up below is deployed with matching production hashes and
 the `20260725-accessibility-1` stylesheet release key.
+
+Cloudflare injects a per-request challenge/beacon block into the public HTML
+response. The origin files match the canonical UI hash above exactly; removing
+only those edge-injected blocks and their insertion newline from the public
+response reproduces the same hash.
 
 A source-of-truth verifier blocks deployment when the UI copies, the responsive
 stylesheet contract, Sites truth, critical project statuses, mode/workspace
@@ -66,12 +71,21 @@ dynamic-ID audit.
   `admin-vps-dash`, `cmd-palette-overlay`, `demo-restore-btn`, `profile-box`,
   `profile-ov`, `shortcuts-ov`, and `typing-ind`.
 - The accessibility contract now fails for unresolved ID references or
-  non-keyboard click targets. Canonical and runtime-mirror scans both pass with
-  zero unresolved IDs, zero unnamed buttons, and zero non-keyboard targets.
+  non-keyboard click targets, including click attributes assembled as
+  JavaScript template fragments.
+- The rendered production audit found two history-replay templates that the
+  original static tag scan could not see. Normal and filtered history entries
+  now expose button semantics, keyboard focus, accessible replay labels, and
+  Enter/Space activation. Canonical and runtime-mirror scans both pass with
+  zero unresolved IDs, zero unnamed buttons, zero non-keyboard targets, and
+  zero non-keyboard dynamic click fragments.
 - Production keyboard verification passed for the Tools tab, prompt
   suggestion, preview device switcher, game carousel, and Voice Studio Presets
-  tab. Desktop mode was restored, Voice Studio was closed, and the final
-  browser console contained no errors or warnings.
+  tab. The runtime follow-up also passed Enter replay for normal history and
+  Space replay for filtered history. The final rendered DOM contained zero
+  non-keyboard click targets and zero unnamed buttons. Desktop mode was
+  restored, Voice Studio was closed, and the final browser console contained
+  no errors or warnings.
 
 ## Final Browser Regression
 

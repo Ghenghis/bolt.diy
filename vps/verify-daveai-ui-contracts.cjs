@@ -86,6 +86,32 @@ for (const match of html.matchAll(/<(div|span)\b([^>]*\bonclick="[^"]+"[^>]*)>/g
   }
 }
 
+const nonKeyboardDynamicClickFragments = [];
+for (const match of html.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([\s\S]*?);/g)) {
+  const [, variableName, expression] = match;
+  if (
+    !/\bonclick\s*=/i.test(expression)
+    || /<[A-Za-z][^>]*>/i.test(expression)
+    || /\bquerySelector(?:All)?\s*\(/.test(expression)
+  ) continue;
+  const role = expression.match(/\brole="([^"]+)"/i)?.[1] || '';
+  const hasTabIndex = /\btabindex="-?\d+"/i.test(expression);
+  const hasKeyboardHandler = /\bonkey(?:down|up)="[^"]+"/i.test(expression);
+  if (!role || !hasTabIndex || !hasKeyboardHandler) {
+    const line = html.slice(0, match.index).split('\n').length;
+    nonKeyboardDynamicClickFragments.push({
+      line,
+      variable: variableName,
+      missing: [
+        !role ? 'role' : null,
+        !hasTabIndex ? 'tabindex' : null,
+        !hasKeyboardHandler ? 'keyboard-handler' : null,
+      ].filter(Boolean),
+      expression: expression.trim().replace(/\s+/g, ' ').slice(0, 200),
+    });
+  }
+}
+
 const scriptBlocks = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
 for (const [index, block] of scriptBlocks.entries()) {
   try {
@@ -106,6 +132,7 @@ const result = {
   missingStaticIds,
   unnamedButtons,
   nonKeyboardClickTargets,
+  nonKeyboardDynamicClickFragments,
 };
 
 console.log(JSON.stringify(result, null, 2));
@@ -115,6 +142,7 @@ if (
   || missingStaticIds.length
   || unnamedButtons.length
   || nonKeyboardClickTargets.length
+  || nonKeyboardDynamicClickFragments.length
 ) {
   process.exitCode = 1;
 }

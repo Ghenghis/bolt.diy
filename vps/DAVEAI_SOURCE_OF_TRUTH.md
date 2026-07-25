@@ -26,7 +26,8 @@ node vps/verify-feature-completion-state-actions.cjs vps/daveai-ui-v6.html
 
 The UI contract distinguishes static IDs from IDs explicitly assigned to
 runtime-created nodes. It fails on unresolved references and on clickable
-`div`/`span` controls that lack a role, keyboard focus, or a keyboard handler.
+`div`/`span` controls that lack a role, keyboard focus, or a keyboard handler,
+including click attributes assembled as JavaScript template fragments.
 Dialog backdrops are exempt only when their click handler dismisses on the
 backdrop itself; every dialog retains a keyboard-operable close control.
 
