@@ -2,8 +2,8 @@
 
 - Date: 2026-07-25
 - Production: https://daveai.tech/
-- Release key: `20260725-game-runtime-1`
-- Production backup: `/opt/daveai/backups/20260725T133430Z-game-runtime`
+- Release key: `20260725-game-runtime-2`
+- Production backup: `/opt/daveai/backups/20260725T153119Z-game-runtime`
 - Branch: `codex/fix-game-launch-runtime-20260725`
 
 ## What was wrong
@@ -19,15 +19,19 @@
 
 ## What changed
 
-- Game carousel cards are now native buttons. Activating a card calls
-  `launchCarouselGame(index)`, which selects the card and launches the selected
-  project.
+- Game carousel cards are native buttons with `data-game-action="launch"` and
+  explicit click listeners. Activating a card selects the card and launches the
+  selected project in the Action Window.
 - The project loader sends `auth` projects and `launchMode: "external"` entries
   to a same-origin launch fallback with an `Open Project` link rather than
   embedding the protected origin.
 - DaveAI Asteroids was rebuilt under `games/asteroids/` with canvas rendering,
   keyboard, pointer, touch, pause, restart, and
   `window.__daveaiGameDiagnostics` runtime proof hooks.
+- Game-launch voice greeting is opt-in (`_vsState.narration.gameLaunch === true`)
+  so normal game launch does not consume TTS quota or emit warning noise.
+- Hermes Web UI and Apps Launcher are cataloged as `auth` + external launch
+  because unauthenticated route checks redirect to login/auth.
 - `verify-game-runtime-contract.cjs` now checks the source contracts and can
   verify production hashes with known Cloudflare HTML injection normalized.
 - `patches/deploy-game-runtime-20260725.sh` deploys the exact source hashes,
@@ -38,26 +42,26 @@
 
 | Artifact | SHA-256 |
 |---|---|
-| `vps/daveai-ui-v6.html` | `5f16e88fce3d577571fe885a1842a402f74a1e95103102ec3b76138553361bbc` |
+| `vps/daveai-ui-v6.html` | `2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd` |
 | `vps/assets/daveai-v6.css` | `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164` |
-| `vps/daveai-project-catalog.json` | `1e77e1b555d3208bee78262202c5e21f3a03cf36d241bfdd827afd375cb6df8d` |
-| `vps/games/asteroids/index.html` | `51400b7a05d2af8fb2cef5f5bbd6a1916a46e1320083ffa9dccd5cb30ebadb3c` |
+| `vps/daveai-project-catalog.json` | `ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589` |
+| `vps/games/asteroids/index.html` | `ad5d3aacfc1530a07501a3cc299db8a691629c33bb1f2cc1824282e9416b5b24` |
 | `vps/games/asteroids/styles.css` | `3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a` |
-| `vps/games/asteroids/game.js` | `bd67ba56667338db78b8fa95f1442574f7287ec4902645a823768456a1d3602d` |
+| `vps/games/asteroids/game.js` | `828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a` |
 
 ## Deployment proof
 
 The production deploy completed with:
 
 ```text
-backup=/opt/daveai/backups/20260725T133430Z-game-runtime
-release=20260725-game-runtime-1
-html_sha256=5f16e88fce3d577571fe885a1842a402f74a1e95103102ec3b76138553361bbc
+backup=/opt/daveai/backups/20260725T153119Z-game-runtime
+release=20260725-game-runtime-2
+html_sha256=2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd
 css_sha256=42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164
-catalog_sha256=1e77e1b555d3208bee78262202c5e21f3a03cf36d241bfdd827afd375cb6df8d
-asteroids_html_sha256=51400b7a05d2af8fb2cef5f5bbd6a1916a46e1320083ffa9dccd5cb30ebadb3c
+catalog_sha256=ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589
+asteroids_html_sha256=ad5d3aacfc1530a07501a3cc299db8a691629c33bb1f2cc1824282e9416b5b24
 asteroids_css_sha256=3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a
-asteroids_js_sha256=bd67ba56667338db78b8fa95f1442574f7287ec4902645a823768456a1d3602d
+asteroids_js_sha256=828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a
 homepage=ok catalog=ok asteroids=ok brain=ok
 ```
 
@@ -68,10 +72,10 @@ Its pre-repair copy is preserved only in the production backup above.
 
 | Surface | Production observation | Result |
 |---|---|---|
-| DaveAI Asteroids card | Card activation loaded `https://daveai.tech/games/asteroids/index.html` in the Action Window iframe. Start, ArrowRight, Space, and Pause changed diagnostics to `ready=true`, `running=true`, `paused=true`, `inputs=3`, `shots=1`, `last=fire`. | Pass |
-| DaveAI Asteroids direct runtime | Canvas rendered ship and asteroids; after a bullet hit, the visible score reached 43. Browser console contained no errors or warnings. | Pass |
-| Daves Siege TD card | Card activation loaded `https://daveai.tech/games/daves-siege-td/index.html`; the runtime reached the welcome/campaign/stage-selection flow. | Pass |
-| DaveAI TD2 card | Card activation loaded `https://daveai.tech/games/daveai-td2/index.html`; the Phaser/WebGL canvas booted and the Play -> World -> Level -> Next Wave path reached Wave 1/3. | Pass |
+| DaveAI Asteroids card | First-visit flow `Desktop -> Skip Intro -> Asteroids card` loaded `https://daveai.tech/games/asteroids/index.html` in the Action Window iframe. Frame proof: `canvasCount=1`, `Start mission` present, title text present, zero console errors, zero warnings. | Pass |
+| DaveAI Asteroids direct runtime | Direct production runtime reported `body[data-release="20260725-game-runtime-2"]`, `gameReady=true`, `gameRunning=true`, `inputEvents=4`, `shotsFired=1`, `lastInput=Space`; Pause set `gamePaused=true`; Restart reset counters; zero console errors. | Pass |
+| Daves Siege TD card | First-visit flow loaded `https://daveai.tech/games/daves-siege-td/index.html` in the Action Window iframe. Frame proof: `Play Campaign` present, zero console errors, zero warnings. | Pass |
+| DaveAI TD2 card | First-visit flow loaded `https://daveai.tech/games/daveai-td2/index.html` in the Action Window iframe. Frame proof: `canvasCount=1`, zero console errors, zero warnings. | Pass |
 | Auth-gated DaveAI Dev | The protected origin was not embedded. The Action Window showed the same-origin launch fallback with `Open Project` linking to `https://dev.daveai.tech/`, `target="_blank"`, and `rel="noopener"`. | Pass |
 
 The visual snapshots for this run were captured in the Codex production browser
@@ -122,7 +126,7 @@ detection injection, which the verifier normalized and reported as
 Rollback source:
 
 ```text
-/opt/daveai/backups/20260725T133430Z-game-runtime
+/opt/daveai/backups/20260725T153119Z-game-runtime
 ```
 
 Restore from that backup if the game-runtime release must be reverted.

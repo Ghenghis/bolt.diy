@@ -48,7 +48,7 @@ Update the JSON source only after an HTTP route sweep and product-specific
 proof.
 
 The Sites route truth is separate from the project catalog product-proof
-status. The current 55-entry project catalog contains 13 `live`, 8 `auth`, 19
+status. The current 55-entry project catalog contains 11 `live`, 10 `auth`, 19
 `needs-proof`, 1 `historical`, 1 `needs-fix`, 1 `partial-accepted`, and 12
 `provider-ready` entries. A game is accepted as `live` only after it boots,
 renders its primary play surface, accepts user input, and produces no blocking
@@ -56,22 +56,22 @@ console errors in the production shell. Auth-gated projects and any project
 with `launchMode: "external"` must open through the external-launch fallback
 instead of being embedded in the Action Window iframe.
 
-The 2026-07-25 game-runtime release is `20260725-game-runtime-1`:
+The 2026-07-25 game-runtime release is `20260725-game-runtime-2`:
 
 - UI SHA-256:
-  `5f16e88fce3d577571fe885a1842a402f74a1e95103102ec3b76138553361bbc`
+  `2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd`
 - CSS SHA-256:
   `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
 - Project catalog SHA-256:
-  `1e77e1b555d3208bee78262202c5e21f3a03cf36d241bfdd827afd375cb6df8d`
+  `ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589`
 - Asteroids HTML SHA-256:
-  `51400b7a05d2af8fb2cef5f5bbd6a1916a46e1320083ffa9dccd5cb30ebadb3c`
+  `ad5d3aacfc1530a07501a3cc299db8a691629c33bb1f2cc1824282e9416b5b24`
 - Asteroids CSS SHA-256:
   `3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a`
 - Asteroids JS SHA-256:
-  `bd67ba56667338db78b8fa95f1442574f7287ec4902645a823768456a1d3602d`
+  `828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a`
 - Production backup:
-  `/opt/daveai/backups/20260725T133430Z-game-runtime`
+  `/opt/daveai/backups/20260725T153119Z-game-runtime`
 
 Public HTML may contain a Cloudflare JavaScript-detection injection that is not
 present in the origin file. `verify-game-runtime-contract.cjs --base-url

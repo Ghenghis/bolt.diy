@@ -18,7 +18,7 @@
   const height = canvas.height;
   const keys = new Set();
   const diagnostics = {
-    release: '20260725-game-runtime-1',
+    release: '20260725-game-runtime-2',
     ready: false,
     running: false,
     paused: false,

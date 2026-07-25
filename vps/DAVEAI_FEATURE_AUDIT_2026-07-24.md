@@ -17,16 +17,16 @@ safe to embed. Those gaps were found and repaired on 2026-07-25.
 
 Current game-runtime release proof:
 
-- Release key: `20260725-game-runtime-1`
-- Production backup: `/opt/daveai/backups/20260725T133430Z-game-runtime`
+- Release key: `20260725-game-runtime-2`
+- Production backup: `/opt/daveai/backups/20260725T153119Z-game-runtime`
 - UI SHA-256:
-  `5f16e88fce3d577571fe885a1842a402f74a1e95103102ec3b76138553361bbc`
+  `2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd`
 - CSS SHA-256:
   `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
 - Project catalog SHA-256:
-  `1e77e1b555d3208bee78262202c5e21f3a03cf36d241bfdd827afd375cb6df8d`
+  `ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589`
 - Asteroids JS SHA-256:
-  `bd67ba56667338db78b8fa95f1442574f7287ec4902645a823768456a1d3602d`
+  `828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a`
 
 ## Result
 

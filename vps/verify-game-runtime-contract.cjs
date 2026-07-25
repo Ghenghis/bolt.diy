@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const root = __dirname;
 const baseUrlFlag = process.argv.indexOf('--base-url');
 const baseUrl = baseUrlFlag >= 0 ? process.argv[baseUrlFlag + 1].replace(/\/+$/, '') : '';
-const release = '20260725-game-runtime-1';
+const release = '20260725-game-runtime-2';
 const paths = {
   ui: path.join(root, 'daveai-ui-v6.html'),
   catalog: path.join(root, 'daveai-project-catalog.json'),
@@ -59,9 +59,12 @@ async function main() {
   assert.match(ui, new RegExp(`/assets/daveai-v6\\.css\\?v=${release}`));
   assert.match(
     ui,
-    /<button type="button" class="game-card \$\{i === _carouselIndex \? 'active' : ''\}"[\s\S]*onclick="launchCarouselGame\(\$\{i\}\)"/,
-    'carousel cards must be native launch buttons',
+    /<button type="button" class="game-card \$\{i === _carouselIndex \? 'active' : ''\}"[\s\S]*data-game-action="launch" data-index="\$\{i\}"/,
+    'carousel cards must be native launch buttons with bound launch actions',
   );
+  assert.match(ui, /function bindCarouselActionButtons\(\)[\s\S]*data-game-action="launch"[\s\S]*addEventListener\('click'/);
+  assert.match(ui, /Object\.assign\(window,[\s\S]*demoPlay[\s\S]*launchCarouselGame[\s\S]*setPreviewUrl/);
+  assert.match(ui, /voice greeting unavailable/);
   assert.match(ui, /function launchCarouselGame\(index\)[\s\S]*selectCarouselGame\(index\);[\s\S]*demoPlay\(\);/);
   assert.match(ui, /function shouldLaunchExternally\(project\)[\s\S]*project\.status[\s\S]*=== 'auth'/);
   assert.match(

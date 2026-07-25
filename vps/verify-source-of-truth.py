@@ -48,6 +48,7 @@ EXPECTED_PROJECT_STATUS = {
     "srv-daveai-dev": "auth",
     "srv-daveai-staging": "auth",
     "srv-daveai-diy": "auth",
+    "srv-hermes-webui": "auth",
     "srv-hermes": "auth",
     "srv-hermes3d": "live",
     "srv-fleet": "auth",
@@ -57,6 +58,7 @@ EXPECTED_PROJECT_STATUS = {
     "srv-tv": "live",
     "srv-games-portal": "auth",
     "srv-game-gangster-wars": "auth",
+    "srv-apps-launcher": "auth",
 }
 
 
@@ -86,7 +88,7 @@ def main() -> None:
     ui_text = UI.read_text(encoding="utf-8")
     css_text = CSS.read_text(encoding="utf-8")
     require(
-        '/assets/daveai-v6.css?v=20260725-game-runtime-1' in ui_text,
+        '/assets/daveai-v6.css?v=20260725-game-runtime-2' in ui_text,
         "UI does not reference the canonical responsive workspace stylesheet",
     )
     for selector in (
