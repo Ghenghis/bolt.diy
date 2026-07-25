@@ -28,10 +28,51 @@ dist-ssr
 functions/build/
 .env.local
 .env
+.env.*
+!.env.example
+!.env.vps.example
+!.env.*.example
 .dev.vars
 *.vars
 .wrangler
 _worker.bundle
+
+# --- Secrets & SSH keys: NEVER commit (see deployment/docs/secrets-and-ssh.md) ---
+*.pem
+*.key
+*.ppk
+*.env
+!*.env.example
+# .env dumps saved as .txt are NEVER allowed in the repo (move to G:\private)
+.env.txt
+*.env.txt
+*.env.*.txt
+env.txt
+*-env.txt
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+id_ecdsa
+id_ecdsa.*
+known_hosts*
+.ssh/
+secrets/
+*.secret
+*.secret.*
+
+# Generated Python and deployment artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+vps/artifacts/
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+*.7z
+*.rar
+Dockerfile.backup
 
 Modelfile
 modelfiles

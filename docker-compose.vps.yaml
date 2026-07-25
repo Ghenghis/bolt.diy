@@ -1,0 +1,101 @@
+services:
+  bolt-diy:
+    image: bolt-ai:vps-production
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: bolt-ai-production
+    container_name: bolt-diy-vps
+    restart: unless-stopped
+    ports:
+      - '5173:5173'
+    env_file:
+      - '.env.vps'
+    environment:
+      - NODE_ENV=production
+      - COMPOSE_PROFILES=production
+      - PORT=5173
+      - HOST=0.0.0.0
+      # DeepSeek Configuration
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      # MiniMax Configuration (via OpenAI-like provider)
+      - OPENAI_LIKE_API_KEY=${OPENAI_LIKE_API_KEY}
+      - OPENAI_LIKE_API_BASE_URL=${OPENAI_LIKE_API_BASE_URL}
+      - OPENAI_LIKE_API_MODELS=${OPENAI_LIKE_API_MODELS}
+      # Other settings
+      - VITE_LOG_LEVEL=${VITE_LOG_LEVEL:-info}
+      - DEFAULT_NUM_CTX=${DEFAULT_NUM_CTX:-32768}
+      - RUNNING_IN_DOCKER=true
+      - VITE_PUBLIC_APP_URL=https://bolt.daveai.tech
+    volumes:
+      # Persistent data volumes for projects and settings
+      - bolt-diy-projects:/app/projects
+      - bolt-diy-data:/app/data
+      - bolt-diy-cache:/app/.cache
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    networks:
+      - bolt-diy-network
+      - nginx-network
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5173/"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 5
+    command: pnpm run dockerstart
+    labels:
+      - "traefik.enable=false"
+
+  # Optional: PostgreSQL for project persistence
+  postgres:
+    image: postgres:16-alpine
+    container_name: bolt-diy-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-boltdiy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-boltdiy_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-boltdiy}
+    volumes:
+      - bolt-diy-postgres:/var/lib/postgresql/data
+    networks:
+      - bolt-diy-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-boltdiy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: bolt-diy-redis
+    restart: unless-stopped
+    volumes:
+      - bolt-diy-redis:/data
+    networks:
+      - bolt-diy-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  bolt-diy-network:
+    driver: bridge
+  nginx-network:
+    external: true
+    name: nginx-network
+
+volumes:
+  bolt-diy-projects:
+    driver: local
+  bolt-diy-data:
+    driver: local
+  bolt-diy-cache:
+    driver: local
+  bolt-diy-postgres:
+    driver: local
+  bolt-diy-redis:
+    driver: local

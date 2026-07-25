@@ -1,0 +1,45 @@
+diff --git a/daveai-ui-v6.html b/daveai-ui-v6.html
+--- a/daveai-ui-v6.html
++++ b/daveai-ui-v6.html
+@@ -1395,16 +1395,16 @@
+         </div>
+         <!-- Dev -->
+         <div class="site-item" onclick="window.open('https://diy.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>diy.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>diy.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://dev.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>dev.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>dev.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://staging.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>staging.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>staging.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://git.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>git.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>git.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <!-- Docs -->
+         <div class="site-item" onclick="window.open('https://docs.daveai.tech','_blank')">
+@@ -1412,16 +1412,16 @@
+         </div>
+         <!-- Infra -->
+         <div class="site-item" onclick="window.open('https://db.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>db.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>db.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://monitor.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>monitor.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>monitor.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://fleet.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>fleet.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>fleet.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <div class="site-item" onclick="window.open('https://ws.daveai.tech','_blank')">
+-          <div class="site-dot active"></div><span>ws.daveai.tech</span><span class="site-badge">live</span>
++          <div class="site-dot" style="background:#b2bec3"></div><span>ws.daveai.tech</span><span class="site-badge" style="background:#b2bec3">soon</span>
+         </div>
+         <!-- Media -->
+         <div class="site-item" onclick="window.open('https://hermestv.daveai.tech','_blank')">

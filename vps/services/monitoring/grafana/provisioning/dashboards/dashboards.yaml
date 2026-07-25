@@ -1,0 +1,13 @@
+apiVersion: 1
+
+providers:
+  - name: DaveAI
+    orgId: 1
+    folder: DaveAI
+    folderUid: daveai
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards

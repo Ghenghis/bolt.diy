@@ -1,0 +1,68 @@
+---
+# Authelia v4.38 configuration for DaveAI.tech SSO
+# NOTE: All secrets (session, storage encryption, JWT, redis password) are
+# injected at runtime via AUTHELIA_*_FILE environment variables in
+# docker-compose.yml. Do NOT add them here or Authelia refuses to start.
+
+server:
+  address: 'tcp://0.0.0.0:9091/'
+
+log:
+  level: 'info'
+  format: 'text'
+  file_path: '/logs/authelia.log'
+  keep_stdout: true
+
+totp:
+  issuer: 'DaveAI.tech'
+  period: 30
+  skew: 1
+
+authentication_backend:
+  password_reset:
+    disable: false
+  file:
+    path: '/config/users_database.yml'
+    password:
+      algorithm: 'argon2id'
+      iterations: 3
+      memory: 65536
+      parallelism: 4
+      key_length: 32
+      salt_length: 16
+
+# Single-factor (username + password) is enough to access every subdomain.
+# Add per-domain rules here later if some services need 2FA.
+access_control:
+  default_policy: 'one_factor'
+
+session:
+  name: 'authelia_session'
+  same_site: 'lax'
+  expiration: '1 hour'
+  inactivity: '5 minutes'
+  # remember_me enables the "Remember me" checkbox -> trusted device for 30 days.
+  remember_me: '1 month'
+  cookies:
+    - domain: 'daveai.tech'
+      authelia_url: 'https://auth.daveai.tech'
+      default_redirection_url: 'https://daveai.tech'
+  redis:
+    host: 'redis'
+    port: 6379
+    database_index: 0
+
+regulation:
+  max_retries: 5
+  find_time: '2 minutes'
+  ban_time: '5 minutes'
+
+storage:
+  local:
+    path: '/data/db.sqlite3'
+
+notifier:
+  disable_startup_check: false
+  filesystem:
+    filename: '/data/notification.txt'
+...

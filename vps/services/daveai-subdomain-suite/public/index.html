@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>__TITLE__</title>
+  <meta name="description" content="__DESCRIPTION__">
+  <link rel="stylesheet" href="/styles.css?v=20260725.1">
+</head>
+<body data-service="__SERVICE__">
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="https://daveai.tech/" aria-label="DaveAI home">
+      <span class="brand-mark">D</span>
+      <span>DaveAI</span>
+    </a>
+    <div class="service-chip"><span class="pulse"></span><span id="service-name">__NAME__</span></div>
+    <nav aria-label="Service navigation">
+      <a href="https://daveai.tech/">Main</a>
+      <a href="https://docs.daveai.tech/">Docs</a>
+      <a href="/health">Health</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow" id="eyebrow">DAVEAI SERVICE</p>
+      <h1 id="hero-title">__TITLE__</h1>
+      <p class="hero-copy" id="hero-copy">__DESCRIPTION__</p>
+      <div class="hero-meta">
+        <span><i class="status-dot"></i><strong id="health-label">Connecting</strong></span>
+        <span id="service-version">v1.0</span>
+        <span id="clock">--:--:--</span>
+      </div>
+    </section>
+    <section id="app" class="app-shell" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-line wide"></div>
+        <div class="loading-line"></div>
+        <div class="loading-line short"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>DaveAI service fabric</span>
+    <span id="footer-detail">Verified production surface</span>
+  </footer>
+
+  <script src="/app.js?v=20260725.1"></script>
+</body>
+</html>

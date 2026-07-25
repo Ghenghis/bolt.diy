@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaveAI.tech Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        h1 { font-size: 3rem; margin-bottom: 10px; background: linear-gradient(90deg, #00d4ff, #7b2cbf); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: #888; font-size: 1.1rem; }
+        .auth-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+        }
+        .auth-status.authenticated { background: rgba(0,212,255,0.2); border: 1px solid #00d4ff; }
+        .auth-status a { color: #00d4ff; text-decoration: none; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 40px 0;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #fff;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.1);
+            border-color: #00d4ff;
+            box-shadow: 0 10px 40px rgba(0,212,255,0.2);
+        }
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .card p { color: #888; font-size: 0.9rem; line-height: 1.5; }
+        .card-meta {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.8rem;
+            color: #00d4ff;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            margin: 30px 0 20px;
+            padding-left: 10px;
+            border-left: 3px solid #00d4ff;
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: 10px;
+        }
+        .badge-new { background: #22c55e; }
+        .badge-beta { background: #f59e0b; }
+        .badge-prod { background: #3b82f6; }
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .auth-status { position: static; margin: 20px auto; display: inline-block; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-status" id="authStatus">
+        Checking auth... | <a href="https://auth.daveai.tech">Login</a>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>DaveAI.tech</h1>
+            <p class="subtitle">Unified AI Workspace Portal</p>
+        </header>
+
+        <h2 class="section-title">Core Services</h2>
+        <div class="grid">
+            <a href="https://bolt.daveai.tech" class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Bolt.DIY <span class="badge badge-new">New</span></h3>
+                <p>AI-powered code generation and development environment. Build full-stack applications with natural language.</p>
+                <div class="card-meta">AI Coding Agent →</div>
+            </a>
+
+            <a href="https://hermes-webui.daveai.tech" class="card">
+                <div class="card-icon">🤖</div>
+                <h3>Hermes Agents <span class="badge badge-prod">Active</span></h3>
+                <p>5 specialized AI agents for planning, design, issues, and problem-solving. Managed by Hermes WebUI.</p>
+                <div class="card-meta">Multi-Agent System →</div>
+            </a>
+
+            <a href="https://webui.daveai.tech" class="card">
+                <div class="card-icon">💬</div>
+                <h3>Open WebUI</h3>
+                <p>Chat interface with MiniMax, DeepSeek, and other LLM providers. Private instance with custom pipelines.</p>
+                <div class="card-meta">Chat Interface →</div>
+            </a>
+
+            <a href="https://hermestv.daveai.tech" class="card">
+                <div class="card-icon">📺</div>
+                <h3>HermesTV</h3>
+                <p>IPTV streaming platform with AI-powered recommendations and content management.</p>
+                <div class="card-meta">Media Platform →</div>
+            </a>
+        </div>
+
+        <h2 class="section-title">Development Tools</h2>
+        <div class="grid">
+            <a href="https://hermes.daveai.tech" class="card">
+                <div class="card-icon">🧠</div>
+                <h3>Open WebUI (Hermes)</h3>
+                <p>Alternative Open WebUI instance connected to Hermes pipelines and agent brain.</p>
+                <div class="card-meta">Chat + Pipelines →</div>
+            </a>
+
+            <a href="https://openhands.daveai.tech" class="card">
+                <div class="card-icon">🔧</div>
+                <h3>OpenHands</h3>
+                <p>AI-powered software development assistant for complex coding tasks and debugging.</p>
+                <div class="card-meta">Dev Assistant →</div>
+            </a>
+
+            <a href="https://dev.daveai.tech" class="card">
+                <div class="card-icon">🛠️</div>
+                <h3>Dev Environment</h3>
+                <p>Development and testing environment for experimental features.</p>
+                <div class="card-meta">Development →</div>
+            </a>
+
+            <a href="https://staging.daveai.tech" class="card">
+                <div class="card-icon">🧪</div>
+                <h3>Staging</h3>
+                <p>Staging environment for pre-production testing and validation.</p>
+                <div class="card-meta">Testing →</div>
+            </a>
+        </div>
+
+        <h2 class="section-title">Additional Services</h2>
+        <div class="grid">
+            <a href="https://diy.daveai.tech" class="card">
+                <div class="card-icon">🎨</div>
+                <h3>DIY Platform</h3>
+                <p>Creative tools and DIY project management with AI assistance.</p>
+                <div class="card-meta">DIY Tools →</div>
+            </a>
+
+            <a href="https://game.daveai.tech" class="card">
+                <div class="card-icon">🎮</div>
+                <h3>Gaming</h3>
+                <p>Game servers and AI-powered gaming utilities.</p>
+                <div class="card-meta">Gaming →</div>
+            </a>
+
+            <a href="https://fleet.daveai.tech" class="card">
+                <div class="card-icon">🚗</div>
+                <h3>Fleet</h3>
+                <p>Fleet management and vehicle tracking system.</p>
+                <div class="card-meta">Fleet Mgmt →</div>
+            </a>
+
+            <a href="https://voice.daveai.tech" class="card">
+                <div class="card-icon">🎙️</div>
+                <h3>Voice (Maisie)</h3>
+                <p>Azure TTS voice service with Maisie persona for DaveAI voice interactions.</p>
+                <div class="card-meta">TTS Service →</div>
+            </a>
+        </div>
+
+        <h2 class="section-title">System</h2>
+        <div class="grid">
+            <a href="https://auth.daveai.tech" class="card">
+                <div class="card-icon">🔐</div>
+                <h3>Auth Portal</h3>
+                <p>Single Sign-On (SSO) authentication portal. Login once to access all services.</p>
+                <div class="card-meta">SSO Login →</div>
+            </a>
+
+            <a href="https://hermes3d.daveai.tech" class="card">
+                <div class="card-icon">🔒</div>
+                <h3>Hermes 3D Locks</h3>
+                <p>Access control and coordination system for Hermes agents.</p>
+                <div class="card-meta">Coordination →</div>
+            </a>
+
+            <a href="https://iptv.daveai.tech" class="card">
+                <div class="card-icon">📡</div>
+                <h3>IPTV Manager</h3>
+                <p>IPTV stream management and configuration interface.</p>
+                <div class="card-meta">IPTV Admin →</div>
+            </a>
+
+            <a href="https://tv.daveai.tech" class="card">
+                <div class="card-icon">📺</div>
+                <h3>TV App</h3>
+                <p>Lightweight TV application interface.</p>
+                <div class="card-meta">TV App →</div>
+            </a>
+        </div>
+
+        <footer>
+            <p>DaveAI.tech — Unified AI Workspace</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">All services protected by SSO. Login at auth.daveai.tech</p>
+        </footer>
+    </div>
+
+    <script>
+        // Check authentication status via Authelia session cookie
+        function checkAuth() {
+            const autheliaSession = document.cookie.split(';').find(c => c.trim().startsWith('authelia_session='));
+            const authStatus = document.getElementById('authStatus');
+
+            if (autheliaSession) {
+                authStatus.className = 'auth-status authenticated';
+                authStatus.innerHTML = 'Authenticated | <a href="https://auth.daveai.tech/logout">Logout</a>';
+            } else {
+                authStatus.innerHTML = 'Not logged in | <a href="https://auth.daveai.tech?rd=' + encodeURIComponent(window.location.href) + '">Login</a>';
+            }
+        }
+
+        checkAuth();
+    </script>
+</body>
+</html>

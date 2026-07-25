@@ -12,6 +12,18 @@
       opacity: 0;
     }
   }
+
+  /* Mobile/tablet: when Action Window (Workbench) is open, give it the full screen */
+  @media (max-width: 1023px) {
+    &[data-workbench-open='true'] {
+      --workbench-inner-width: 100%;
+      --workbench-left: 0;
+
+      .Chat {
+        display: none;
+      }
+    }
+  }
 }
 
 .Chat {
