@@ -84,6 +84,22 @@ async function main() {
   assert.match(catalog.statusDefinitions.auth, /externally/i);
 
   const projects = catalog.projects || [];
+  const projectById = new Map(projects.map((project) => [project.id, project]));
+  const statusCounts = projects.reduce((counts, project) => {
+    counts[project.status] = (counts[project.status] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepEqual(
+    statusCounts,
+    { live: 30, auth: 24, historical: 1 },
+    'catalog must have no remaining needs-proof or partial-accepted entries',
+  );
+  assert.equal(projectById.get('srv-studio')?.status, 'live', 'Studio must be browser-proven live');
+  assert.equal(projectById.get('srv-web-pages')?.status, 'live', 'Web Pages must be browser-proven live');
+  assert.equal(projectById.get('srv-voice-landing')?.status, 'live', 'Voice Landing must be browser-proven live');
+  assert.equal(projectById.get('srv-streamhub')?.status, 'live', 'StreamHub playback must be browser-proven live');
+  assert.equal(projectById.get('srv-windsurf')?.status, 'auth', 'Windsurf must remain auth-gated');
+  assert.equal(projectById.get('srv-windsurf')?.launchMode, 'external', 'Windsurf auth flow must launch externally');
   const authProjects = projects.filter((project) => project.status === 'auth');
   assert.ok(authProjects.length > 0, 'expected authentication-gated projects');
   assert.deepEqual(

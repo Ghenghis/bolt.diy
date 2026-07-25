@@ -3,7 +3,7 @@
 - Date: 2026-07-25
 - Production: https://daveai.tech/
 - Release key: `20260725-game-runtime-3`
-- Production backup: `/opt/daveai/backups/20260725T173554Z-game-runtime`
+- Production backup: `/opt/daveai/backups/20260725T194450Z-game-runtime`
 - Branch: `codex/fix-game-launch-runtime-20260725`
 
 ## What was wrong
@@ -37,6 +37,14 @@
 - Hermes Web UI, Apps Launcher, and provider-gated IPTV apps are cataloged as
   `auth` + external launch because unauthenticated route checks redirect to
   login/auth.
+- The four remaining non-game `needs-proof` pages were closed with browser
+  evidence: Studio, Web Pages, and Voice Landing are `live`; Windsurf is
+  `auth` + external launch because its production panel reports admin-token
+  authentication requirements.
+- StreamHub's dead default channel data was corrected to public HLS proof
+  streams. The production channel volume and default backend source were backed
+  up and updated, then the StreamHub backend was restarted and browser playback
+  reached a loaded playing state.
 - `verify-game-runtime-contract.cjs` now checks the source contracts and can
   verify production hashes with known Cloudflare HTML injection normalized.
 - `patches/deploy-game-runtime-20260725.sh` deploys the exact source hashes,
@@ -49,7 +57,7 @@
 |---|---|
 | `vps/daveai-ui-v6.html` | `a6d8854c11b9ed8cf61b492cfecd51e1cc9f41a90bce7289d64061cc8705be7b` |
 | `vps/assets/daveai-v6.css` | `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164` |
-| `vps/daveai-project-catalog.json` | `fa32d173d5739fc00fe927edfd2fbdaa55d863b66dd67e64c56a48f2a7038f60` |
+| `vps/daveai-project-catalog.json` | `7b45d0f48af72178666257c483ce630d321654e14940eee7bf2d410319faed48` |
 | `vps/games/asteroids/index.html` | `16442f0ef4e6ed3e8e8bb1ec3b3ca70818aa60c498d08137d8b2a04af31f4856` |
 | `vps/games/asteroids/styles.css` | `3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a` |
 | `vps/games/asteroids/game.js` | `bf456aa8fb4d16cf754244659033e7af26e280fd6d9015e5c43e8a6e1163a0c2` |
@@ -62,11 +70,11 @@
 The production deploy completed with:
 
 ```text
-backup=/opt/daveai/backups/20260725T173554Z-game-runtime
+backup=/opt/daveai/backups/20260725T194450Z-game-runtime
 release=20260725-game-runtime-3
 html_sha256=a6d8854c11b9ed8cf61b492cfecd51e1cc9f41a90bce7289d64061cc8705be7b
 css_sha256=42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164
-catalog_sha256=fa32d173d5739fc00fe927edfd2fbdaa55d863b66dd67e64c56a48f2a7038f60
+catalog_sha256=7b45d0f48af72178666257c483ce630d321654e14940eee7bf2d410319faed48
 asteroids_html_sha256=16442f0ef4e6ed3e8e8bb1ec3b3ca70818aa60c498d08137d8b2a04af31f4856
 asteroids_css_sha256=3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a
 asteroids_js_sha256=bf456aa8fb4d16cf754244659033e7af26e280fd6d9015e5c43e8a6e1163a0c2
@@ -102,6 +110,21 @@ All 14 finished with zero captured console errors or warnings.
 Provider IPTV auth proof on production returned HTTP 302 to DaveTV login for
 all 13 provider-gated app URLs, so those entries are accepted as `auth`
 external launches rather than public playable apps.
+
+The remaining non-game and StreamHub proofs on production closed the last
+unresolved catalog states:
+
+| Surface | Production observation | Result |
+|---|---|---|
+| DaveAI Studio | `https://daveai.tech/studio/index.html` loaded `DaveAI — Agentic Web Builder`; demo sign-in removed the sign-in controls, the Build tab changed the visible workspace, body text length remained 1,139+, and console issues were empty. | Pass |
+| DaveAI Web Pages | `https://daveai.tech/web-pages.html` loaded `DaveAI Web Pages`; clicking the `Games` filter changed the visible card set to game entries and console issues were empty. | Pass |
+| Windsurf | `https://daveai.tech/windsurf.html` loaded the ops panel, but the visible status reported `Authentication required`, `Admin token required`, and `Agent poll failed: HTTP 401`; it is therefore accepted as `auth` + external launch, not `live`. | Pass |
+| Voice Landing | `https://daveai.tech/voice-landing.html` loaded `Voice Studio — DaveAI.tech`; headings, API endpoint documentation, and navigation links rendered with zero console issues. | Pass |
+| StreamHub IPTV | The original default channels failed (`BBC` proxy/source returned 403; `BeIn Sports` returned 404), so production channel data was backed up at `/opt/daveai/backups/20260725T194158Z-streamhub-public-hls` and replaced with public HLS proof streams. After backend restart, `/api/channels/current` returned `Public HLS Sample`, `/proxy/channel` returned HTTP 200 rewritten HLS, `/api/channels/playlist` returned M3U, and browser video proof showed `readyState=4`, `paused=false`, `duration=634.584`, `currentTime` advancing from `5.613464` to `12.990484`, with zero console issues. | Pass |
+
+The accepted 55-entry catalog now has 30 `live`, 24 `auth`, and 1
+`historical` entry. It has zero `needs-proof`, zero `partial-accepted`, zero
+`needs-fix`, and zero `provider-ready` entries.
 
 The visual snapshots for this run were captured in the Codex production browser
 session and recorded above as scene facts. They were not exported into the

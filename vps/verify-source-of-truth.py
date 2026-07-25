@@ -57,8 +57,13 @@ EXPECTED_PROJECT_STATUS = {
     "srv-bolt": "auth",
     "srv-hermestv": "live",
     "srv-tv": "live",
+    "srv-studio": "live",
+    "srv-web-pages": "live",
+    "srv-windsurf": "auth",
+    "srv-voice-landing": "live",
     "srv-games-portal": "auth",
     "srv-game-gangster-wars": "auth",
+    "srv-streamhub": "live",
     "srv-apps-launcher": "auth",
     "srv-iptv-zero": "auth",
     "srv-xstream": "auth",
@@ -192,15 +197,15 @@ def main() -> None:
         project_counts
         == Counter(
             {
-                "live": 26,
-                "auth": 23,
-                "needs-proof": 4,
+                "live": 30,
+                "auth": 24,
                 "historical": 1,
-                "partial-accepted": 1,
             }
         ),
         f"bad project status counts: {dict(project_counts)}",
     )
+    require(project_counts.get("needs-proof", 0) == 0, "no catalog entry may remain needs-proof")
+    require(project_counts.get("partial-accepted", 0) == 0, "no catalog entry may remain partial-accepted")
     for project_id, expected_status in EXPECTED_PROJECT_STATUS.items():
         project = project_by_id.get(project_id, {})
         actual = project.get("status")

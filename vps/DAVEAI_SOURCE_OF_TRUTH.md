@@ -49,14 +49,14 @@ Update the JSON source only after an HTTP route sweep and product-specific
 proof.
 
 The Sites route truth is separate from the project catalog product-proof
-status. The current 55-entry project catalog contains 26 `live`, 23 `auth`, 4
-`needs-proof`, 1 `historical`, and 1 `partial-accepted` entry. There are no
-`needs-fix` or `provider-ready` entries in the accepted catalog. A game is
-accepted as `live` only after it boots, renders its primary play surface,
-accepts user input, and produces no blocking console errors in the production
-shell. Auth-gated projects and any project with `launchMode: "external"` must
-open through the external-launch fallback instead of being embedded in the
-Action Window iframe.
+status. The current 55-entry project catalog contains 30 `live`, 24 `auth`,
+and 1 `historical` entry. There are no `needs-proof`, `partial-accepted`,
+`needs-fix`, or `provider-ready` entries in the accepted catalog. A project is
+accepted as `live` only after it loads, reaches its product-specific ready
+state, accepts meaningful user input where applicable, and produces no blocking
+console errors in the production shell. Auth-gated projects and any project
+with `launchMode: "external"` must open through the external-launch fallback
+instead of being embedded in the Action Window iframe.
 
 The 2026-07-25 game-runtime release is `20260725-game-runtime-3`:
 
@@ -65,7 +65,7 @@ The 2026-07-25 game-runtime release is `20260725-game-runtime-3`:
 - CSS SHA-256:
   `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
 - Project catalog SHA-256:
-  `fa32d173d5739fc00fe927edfd2fbdaa55d863b66dd67e64c56a48f2a7038f60`
+  `7b45d0f48af72178666257c483ce630d321654e14940eee7bf2d410319faed48`
 - Asteroids HTML SHA-256:
   `16442f0ef4e6ed3e8e8bb1ec3b3ca70818aa60c498d08137d8b2a04af31f4856`
 - Asteroids CSS SHA-256:
@@ -79,7 +79,9 @@ The 2026-07-25 game-runtime release is `20260725-game-runtime-3`:
 - Checkers Crowning JS SHA-256:
   `14f2382d32edcaecf00cd4cdfe8faa453641361843824fd354d5c9d3e4b9abac`
 - Production backup:
-  `/opt/daveai/backups/20260725T173554Z-game-runtime`
+  `/opt/daveai/backups/20260725T194450Z-game-runtime`
+- StreamHub channel-data backup:
+  `/opt/daveai/backups/20260725T194158Z-streamhub-public-hls`
 
 Public HTML may contain a Cloudflare JavaScript-detection injection that is not
 present in the origin file. `verify-game-runtime-contract.cjs --base-url
