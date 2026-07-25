@@ -4,9 +4,35 @@ Date: 2026-07-24
 Production: `https://daveai.tech/`
 Audited build SHA-256: `7f7aed6b43f3a8a9642a94e29589d1e9e8313b39dbe4c417ccdf63860ab80128`
 
+## 2026-07-25 superseding correction
+
+This audit remains a historical shell and feature audit. It is superseded for
+game-launch and playable-runtime claims by
+`proofs/DAVEAI_GAME_RUNTIME_REPAIR_20260725.md`.
+
+The original game-carousel evidence proved card focus/selection and
+accessibility behavior. It did not prove that activating a card launched the
+selected game, that every game runtime booted, or that authenticated apps were
+safe to embed. Those gaps were found and repaired on 2026-07-25.
+
+Current game-runtime release proof:
+
+- Release key: `20260725-game-runtime-3`
+- Production backup: `/opt/daveai/backups/20260725T194450Z-game-runtime`
+- UI SHA-256:
+  `a6d8854c11b9ed8cf61b492cfecd51e1cc9f41a90bce7289d64061cc8705be7b`
+- CSS SHA-256:
+  `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
+- Project catalog SHA-256:
+  `7b45d0f48af72178666257c483ce630d321654e14940eee7bf2d410319faed48`
+- Asteroids JS SHA-256:
+  `bf456aa8fb4d16cf754244659033e7af26e280fd6d9015e5c43e8a6e1163a0c2`
+- Checkers Crowning JS SHA-256:
+  `14f2382d32edcaecf00cd4cdfe8faa453641361843824fd354d5c9d3e4b9abac`
+
 ## Result
 
-DaveAI's website-builder workflow and primary UI surfaces are functioning end to end. This audit found and repaired real wiring defects instead of treating clickable labels as proof. No known website-level wiring gaps remain in the audited DaveAI shell.
+DaveAI's website-builder workflow and primary UI surfaces were functioning end to end for the 2026-07-24 audited shell scope. This audit found and repaired real wiring defects instead of treating clickable labels as proof. The later 2026-07-25 repair corrected the game card activation, Asteroids runtime bundle, auth-gated embed behavior, remaining non-game page proof, and StreamHub playback data that this historical audit did not prove.
 
 Final production verification:
 

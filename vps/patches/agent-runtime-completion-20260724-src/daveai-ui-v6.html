@@ -9,7 +9,7 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
     rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-  <link href="/assets/daveai-v6.css?v=20260725-accessibility-1" rel="stylesheet">
+  <link href="/assets/daveai-v6.css?v=20260725-game-runtime-3" rel="stylesheet">
   <style id="daveai-e2e-wiring-fixes">
     #mode-picker { z-index:10050!important; }
     #dd { top:68px!important;z-index:10050!important; }
@@ -1771,7 +1771,7 @@
             <!-- Game Carousel -->
             <div id="game-carousel">
               <div class="carousel-container">
-                <button class="carousel-arrow" onclick="carouselPrev()" title="Previous game">
+                <button type="button" class="carousel-arrow" onclick="carouselPrev()" title="Previous game">
                   <i class="fas fa-chevron-left"></i>
                 </button>
                 <div class="carousel-track">
@@ -1779,7 +1779,7 @@
                     <!-- Populated by JS -->
                   </div>
                 </div>
-                <button class="carousel-arrow" onclick="carouselNext()" title="Next game">
+                <button type="button" class="carousel-arrow" onclick="carouselNext()" title="Next game">
                   <i class="fas fa-chevron-right"></i>
                 </button>
               </div>
@@ -6061,22 +6061,46 @@
 
       // Render game cards
       cardsContainer.innerHTML = _carouselGames.map((game, i) => `
-        <div class="game-card ${i === _carouselIndex ? 'active' : ''}" role="option" tabindex="0"
-             aria-selected="${i === _carouselIndex}" aria-label="Select ${_escapeHTML(game.title)}"
-             onclick="selectCarouselGame(${i})" onkeydown="activateOnKeyboard(event)" data-index="${i}">
+        <button type="button" class="game-card ${i === _carouselIndex ? 'active' : ''}"
+             aria-label="Play ${_escapeHTML(game.title)}"
+             data-game-action="launch" data-index="${i}">
           <div class="game-card-title">${_escapeHTML(game.title)}</div>
           <div class="game-card-sub">${_escapeHTML(game.subtitle)}</div>
-        </div>
+        </button>
       `).join('');
 
       // Render navigation dots
       dotsContainer.innerHTML = _carouselGames.map((_, i) =>
-        `<div class="carousel-dot ${i === _carouselIndex ? 'active' : ''}" role="button" tabindex="0"
+        `<button type="button" class="carousel-dot ${i === _carouselIndex ? 'active' : ''}"
               aria-label="Show game ${i + 1}" aria-pressed="${i === _carouselIndex}"
-              onclick="selectCarouselGame(${i})" onkeydown="activateOnKeyboard(event)"></div>`
+              data-game-action="select" data-index="${i}"></button>`
       ).join('');
 
+      bindCarouselActionButtons();
       updateCarouselPosition();
+    }
+
+    function bindCarouselActionButtons() {
+      const cardsContainer = document.getElementById('carousel-cards');
+      const dotsContainer = document.getElementById('carousel-dots');
+      if (cardsContainer) {
+        cardsContainer.querySelectorAll('[data-game-action="launch"][data-index]').forEach(btn => {
+          btn.addEventListener('click', event => {
+            event.preventDefault();
+            const index = Number.parseInt(btn.getAttribute('data-index') || '', 10);
+            if (Number.isFinite(index)) launchCarouselGame(index);
+          });
+        });
+      }
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll('[data-game-action="select"][data-index]').forEach(btn => {
+          btn.addEventListener('click', event => {
+            event.preventDefault();
+            const index = Number.parseInt(btn.getAttribute('data-index') || '', 10);
+            if (Number.isFinite(index)) selectCarouselGame(index);
+          });
+        });
+      }
     }
 
     function selectCarouselGame(index) {
@@ -6104,6 +6128,12 @@
       }
 
       renderCarousel();
+    }
+
+    function launchCarouselGame(index) {
+      if (index < 0 || index >= _carouselGames.length) return;
+      selectCarouselGame(index);
+      demoPlay();
     }
 
     function carouselPrev() {
@@ -6139,11 +6169,31 @@
       // Enter game mode — keeps chat accessible with floating controls
       _enterGameMode();
       addRichActivity({ msg: 'Game launched — chat + voice still active! Use the floating controls.', type: 'done', agent: 'System' });
-      // Greet with voice
-      if (!_vsMuted && typeof vsSpeakRaw === 'function') {
-        setTimeout(() => vsSpeakRaw("Game loaded! I'm here if you need anything. Just type or speak.", _vsState.voice, _vsState.speed), 1000);
+      // Optional greeting: keep game launch clean unless explicit game-launch narration is enabled.
+      const shouldNarrateGameLaunch = !!(_vsState && _vsState.narration && _vsState.narration.gameLaunch === true);
+      if (shouldNarrateGameLaunch && !_vsMuted && typeof vsSpeakRaw === 'function') {
+        setTimeout(() => {
+          try {
+            const spoken = vsSpeakRaw("Game loaded! I'm here if you need anything. Just type or speak.", _vsState.voice, _vsState.speed);
+            if (spoken && typeof spoken.catch === 'function') {
+              spoken.catch(error => console.warn('[game] voice greeting unavailable:', error.message || error));
+            }
+          } catch (error) {
+            console.warn('[game] voice greeting unavailable:', error.message || error);
+          }
+        }, 1000);
       }
     }
+
+    Object.assign(window, {
+      carouselNext,
+      carouselPrev,
+      demoPlay,
+      launchCarouselGame,
+      loadCarouselGames,
+      selectCarouselGame,
+      setPreviewUrl
+    });
 
     function demoCreate() {
       _hideDemoHero();
@@ -9170,6 +9220,12 @@
       }
     }
 
+    function shouldLaunchExternally(project) {
+      if (!project || !project.url) return false;
+      return String(project.status || '').toLowerCase() === 'auth'
+        || String(project.launchMode || '').toLowerCase() === 'external';
+    }
+
     function projectLaunchCardUrl(project) {
       const u = new URL('/daveai-launch.html', location.origin);
       u.searchParams.set('title', project.name || 'DaveAI Project');
@@ -9277,10 +9333,23 @@
       if (target) {
         setLastActiveProject(p);
         const launchProject = { ...p, url: target };
-        setPreviewUrl(shouldUseLaunchCard(launchProject) ? projectLaunchCardUrl(launchProject) : target);
+        if (shouldLaunchExternally(launchProject)) {
+          setPreviewUrl(projectLaunchCardUrl(launchProject));
+          window.open(target, '_blank', 'noopener,noreferrer');
+          addRichActivity({
+            msg: 'Requested external launch for protected project: ' + p.name
+              + '. The Action Window includes a launch fallback if pop-ups are blocked.',
+            type: 'system',
+            agent: 'System'
+          });
+        } else {
+          setPreviewUrl(shouldUseLaunchCard(launchProject) ? projectLaunchCardUrl(launchProject) : target);
+        }
       }
       renderProjects();
-      addRichActivity({ msg: (target ? 'Loaded' : 'Selected') + ' project: ' + p.name, type: 'system', agent: 'System' });
+      if (!target || !shouldLaunchExternally(p)) {
+        addRichActivity({ msg: (target ? 'Loaded' : 'Selected') + ' project: ' + p.name, type: 'system', agent: 'System' });
+      }
       // Update suggestions based on project category
       updateSuggestions();
       // Close fly-out so preview is visible
