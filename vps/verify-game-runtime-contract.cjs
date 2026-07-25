@@ -9,13 +9,16 @@ const vm = require('node:vm');
 const root = __dirname;
 const baseUrlFlag = process.argv.indexOf('--base-url');
 const baseUrl = baseUrlFlag >= 0 ? process.argv[baseUrlFlag + 1].replace(/\/+$/, '') : '';
-const release = '20260725-game-runtime-2';
+const release = '20260725-game-runtime-3';
 const paths = {
   ui: path.join(root, 'daveai-ui-v6.html'),
   catalog: path.join(root, 'daveai-project-catalog.json'),
   gameHtml: path.join(root, 'games', 'asteroids', 'index.html'),
   gameCss: path.join(root, 'games', 'asteroids', 'styles.css'),
   gameJs: path.join(root, 'games', 'asteroids', 'game.js'),
+  checkersHtml: path.join(root, 'games', 'checkers-crowning', 'index.html'),
+  checkersCss: path.join(root, 'games', 'checkers-crowning', 'styles.css'),
+  checkersJs: path.join(root, 'games', 'checkers-crowning', 'game.js'),
 };
 
 function read(file) {
@@ -55,6 +58,9 @@ async function main() {
   const gameHtml = read(paths.gameHtml);
   const gameCss = read(paths.gameCss);
   const gameJs = read(paths.gameJs);
+  const checkersHtml = read(paths.checkersHtml);
+  const checkersCss = read(paths.checkersCss);
+  const checkersJs = read(paths.checkersJs);
 
   assert.match(ui, new RegExp(`/assets/daveai-v6\\.css\\?v=${release}`));
   assert.match(
@@ -89,7 +95,26 @@ async function main() {
   const liveGames = projects.filter((project) => project.cat === 'games' && project.status === 'live');
   assert.deepEqual(
     liveGames.map((project) => project.id).sort(),
-    ['srv-asteroids', 'srv-siege-td', 'srv-td2'],
+    [
+      'srv-arcade',
+      'srv-arcade-pacman',
+      'srv-arcade-snake',
+      'srv-arcade-tetris',
+      'srv-arcade-towerdefense',
+      'srv-asteroids',
+      'srv-game-breakout',
+      'srv-game-checkers',
+      'srv-game-checkers-crowning',
+      'srv-game-chess',
+      'srv-game-memory',
+      'srv-game-pacman',
+      'srv-game-snake',
+      'srv-game-tictactoe',
+      'srv-game-tictactoe-ai',
+      'srv-game-wheel-hangman',
+      'srv-siege-td',
+      'srv-td2',
+    ],
     'only runtime-proven games may be live',
   );
   assert.ok(liveGames.every((project) => project.embed === true), 'live games must be same-origin embeddable');
@@ -106,12 +131,28 @@ async function main() {
   assert.doesNotMatch(gameJs, /(?:api|secret|subscription)[_-]?key\s*[:=]\s*['"][A-Za-z0-9+/=_-]{20,}/i);
   new vm.Script(gameJs, { filename: paths.gameJs });
 
+  assert.match(checkersHtml, new RegExp(`data-release="${release}"`));
+  assert.match(checkersHtml, new RegExp(`game\\.js\\?v=${release}`));
+  assert.match(checkersHtml, /id="board"[\s\S]*role="grid"/);
+  assert.match(checkersHtml, /id="crown-proof"/);
+  assert.match(checkersJs, /window\.__checkersCrowningDiagnostics = diagnostics/);
+  assert.match(checkersJs, /document\.body\.dataset\.gameReady = String\(diagnostics\.ready\)/);
+  assert.match(checkersJs, /document\.body\.dataset\.crownedCount = String\(diagnostics\.crownedCount\)/);
+  assert.match(checkersJs, /seedCrownProof/);
+  assert.match(checkersJs, /crownedCount \+= 1/);
+  assert.match(checkersJs, /piece\.king = true/);
+  assert.doesNotMatch(checkersJs, /fromSubscription|azureKey|speechSynthesisVoiceName/i);
+  new vm.Script(checkersJs, { filename: paths.checkersJs });
+
   const localHashes = {
     ui: sha256(ui),
     catalog: sha256(catalogText),
     asteroidsHtml: sha256(gameHtml),
     asteroidsCss: sha256(gameCss),
     asteroidsJs: sha256(gameJs),
+    checkersHtml: sha256(checkersHtml),
+    checkersCss: sha256(checkersCss),
+    checkersJs: sha256(checkersJs),
   };
   const proof = {
     schema: 'daveai-game-runtime-contract/v1',
@@ -124,12 +165,24 @@ async function main() {
 
   if (baseUrl) {
     const cacheBust = `proof=${Date.now()}`;
-    const [publicUi, publicCatalog, publicGameHtml, publicGameCss, publicGameJs] = await Promise.all([
+    const [
+      publicUi,
+      publicCatalog,
+      publicGameHtml,
+      publicGameCss,
+      publicGameJs,
+      publicCheckersHtml,
+      publicCheckersCss,
+      publicCheckersJs,
+    ] = await Promise.all([
       fetchText(`${baseUrl}/?${cacheBust}`),
       fetchText(`${baseUrl}/daveai-project-catalog.json?${cacheBust}`),
       fetchText(`${baseUrl}/games/asteroids/index.html?${cacheBust}`),
       fetchText(`${baseUrl}/games/asteroids/styles.css?${cacheBust}`),
       fetchText(`${baseUrl}/games/asteroids/game.js?${cacheBust}`),
+      fetchText(`${baseUrl}/games/checkers-crowning/index.html?${cacheBust}`),
+      fetchText(`${baseUrl}/games/checkers-crowning/styles.css?${cacheBust}`),
+      fetchText(`${baseUrl}/games/checkers-crowning/game.js?${cacheBust}`),
     ]);
     assert.match(publicUi, new RegExp(`/assets/daveai-v6\\.css\\?v=${release}`));
     assert.equal(publicCatalog, catalogText, 'production project catalog differs from source');
@@ -137,6 +190,10 @@ async function main() {
     assert.equal(normalizedPublicGameHtml, gameHtml, 'production Asteroids HTML differs after Cloudflare normalization');
     assert.equal(publicGameCss, gameCss, 'production Asteroids CSS differs from source');
     assert.equal(publicGameJs, gameJs, 'production Asteroids JavaScript differs from source');
+    const normalizedPublicCheckersHtml = normalizeCloudflareHtml(publicCheckersHtml);
+    assert.equal(normalizedPublicCheckersHtml, checkersHtml, 'production Checkers Crowning HTML differs after Cloudflare normalization');
+    assert.equal(publicCheckersCss, checkersCss, 'production Checkers Crowning CSS differs from source');
+    assert.equal(publicCheckersJs, checkersJs, 'production Checkers Crowning JavaScript differs from source');
     proof.production = {
       status: 'pass',
       htmlTransform: publicGameHtml === gameHtml ? 'none' : 'cloudflare-jsd-normalized',
@@ -144,6 +201,9 @@ async function main() {
       catalogSha256: sha256(publicCatalog),
       asteroidsCssSha256: sha256(publicGameCss),
       asteroidsJsSha256: sha256(publicGameJs),
+      normalizedCheckersHtmlSha256: sha256(normalizedPublicCheckersHtml),
+      checkersCssSha256: sha256(publicCheckersCss),
+      checkersJsSha256: sha256(publicCheckersJs),
     };
   }
 

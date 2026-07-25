@@ -17,16 +17,18 @@ safe to embed. Those gaps were found and repaired on 2026-07-25.
 
 Current game-runtime release proof:
 
-- Release key: `20260725-game-runtime-2`
-- Production backup: `/opt/daveai/backups/20260725T153119Z-game-runtime`
+- Release key: `20260725-game-runtime-3`
+- Production backup: `/opt/daveai/backups/20260725T173554Z-game-runtime`
 - UI SHA-256:
-  `2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd`
+  `a6d8854c11b9ed8cf61b492cfecd51e1cc9f41a90bce7289d64061cc8705be7b`
 - CSS SHA-256:
   `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
 - Project catalog SHA-256:
-  `ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589`
+  `fa32d173d5739fc00fe927edfd2fbdaa55d863b66dd67e64c56a48f2a7038f60`
 - Asteroids JS SHA-256:
-  `828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a`
+  `bf456aa8fb4d16cf754244659033e7af26e280fd6d9015e5c43e8a6e1163a0c2`
+- Checkers Crowning JS SHA-256:
+  `14f2382d32edcaecf00cd4cdfe8faa453641361843824fd354d5c9d3e4b9abac`
 
 ## Result
 

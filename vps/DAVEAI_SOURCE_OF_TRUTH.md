@@ -8,6 +8,7 @@ The authoritative deployment inputs are:
 - `patches/agent-runtime-completion-20260724-src/` for the Agent Brain runtime,
   Nginx route, and LiteLLM configuration.
 - `games/asteroids/` for the source-backed DaveAI Asteroids canvas runtime.
+- `games/checkers-crowning/` for the source-backed Checkers Crowning runtime.
 - `daveai-sites-config.json` for the 22-site route inventory.
 - `daveai-project-catalog.json` for the 55-entry project catalog.
 - `services/daveai-subdomain-suite/` for DIY, Dev, Staging, Fleet, WebSocket,
@@ -48,30 +49,37 @@ Update the JSON source only after an HTTP route sweep and product-specific
 proof.
 
 The Sites route truth is separate from the project catalog product-proof
-status. The current 55-entry project catalog contains 11 `live`, 10 `auth`, 19
-`needs-proof`, 1 `historical`, 1 `needs-fix`, 1 `partial-accepted`, and 12
-`provider-ready` entries. A game is accepted as `live` only after it boots,
-renders its primary play surface, accepts user input, and produces no blocking
-console errors in the production shell. Auth-gated projects and any project
-with `launchMode: "external"` must open through the external-launch fallback
-instead of being embedded in the Action Window iframe.
+status. The current 55-entry project catalog contains 26 `live`, 23 `auth`, 4
+`needs-proof`, 1 `historical`, and 1 `partial-accepted` entry. There are no
+`needs-fix` or `provider-ready` entries in the accepted catalog. A game is
+accepted as `live` only after it boots, renders its primary play surface,
+accepts user input, and produces no blocking console errors in the production
+shell. Auth-gated projects and any project with `launchMode: "external"` must
+open through the external-launch fallback instead of being embedded in the
+Action Window iframe.
 
-The 2026-07-25 game-runtime release is `20260725-game-runtime-2`:
+The 2026-07-25 game-runtime release is `20260725-game-runtime-3`:
 
 - UI SHA-256:
-  `2c17f41d4eef9893d76d5e14e05da47e80fa1b11df412b86a950228edf55d3cd`
+  `a6d8854c11b9ed8cf61b492cfecd51e1cc9f41a90bce7289d64061cc8705be7b`
 - CSS SHA-256:
   `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
 - Project catalog SHA-256:
-  `ac3f4d860c9c161270a9f170c55895ed372922ae6be2fee09dbc74704c710589`
+  `fa32d173d5739fc00fe927edfd2fbdaa55d863b66dd67e64c56a48f2a7038f60`
 - Asteroids HTML SHA-256:
-  `ad5d3aacfc1530a07501a3cc299db8a691629c33bb1f2cc1824282e9416b5b24`
+  `16442f0ef4e6ed3e8e8bb1ec3b3ca70818aa60c498d08137d8b2a04af31f4856`
 - Asteroids CSS SHA-256:
   `3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a`
 - Asteroids JS SHA-256:
-  `828268e207b81aacc390dd467f9e358fa8d11c34ef6fda2fff6bd8015b1a244a`
+  `bf456aa8fb4d16cf754244659033e7af26e280fd6d9015e5c43e8a6e1163a0c2`
+- Checkers Crowning HTML SHA-256:
+  `c5d512742c8ea1bd41bb37bce7725d338698140f9fa75f682f4aab203bf21d66`
+- Checkers Crowning CSS SHA-256:
+  `8014c98856c671ccdf3231683bc78a9a41b8f78797569e633439987b209b7685`
+- Checkers Crowning JS SHA-256:
+  `14f2382d32edcaecf00cd4cdfe8faa453641361843824fd354d5c9d3e4b9abac`
 - Production backup:
-  `/opt/daveai/backups/20260725T153119Z-game-runtime`
+  `/opt/daveai/backups/20260725T173554Z-game-runtime`
 
 Public HTML may contain a Cloudflare JavaScript-detection injection that is not
 present in the origin file. `verify-game-runtime-contract.cjs --base-url
@@ -94,6 +102,7 @@ Production copies:
 - `/var/www/agentic-website/assets/daveai-v6.css`
 - `/var/www/agentic-website/daveai-project-catalog.json`
 - `/var/www/agentic-website/games/asteroids/{index.html,styles.css,game.js}`
+- `/var/www/agentic-website/games/checkers-crowning/{index.html,styles.css,game.js}`
 - `/opt/daveai/daveai-sites-config.json`
 - `/opt/daveai-subdomain-suite/`
 - `/opt/daveai/services/{gitea,adminer,monitoring}/`

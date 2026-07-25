@@ -21,6 +21,7 @@ RUNTIME_UI = (
 SITES = ROOT / "daveai-sites-config.json"
 PROJECTS = ROOT / "daveai-project-catalog.json"
 ASTEROIDS = ROOT / "games" / "asteroids"
+CHECKERS_CROWNING = ROOT / "games" / "checkers-crowning"
 
 EXPECTED_SOON: set[str] = set()
 EXPECTED_AUTH = {
@@ -59,6 +60,19 @@ EXPECTED_PROJECT_STATUS = {
     "srv-games-portal": "auth",
     "srv-game-gangster-wars": "auth",
     "srv-apps-launcher": "auth",
+    "srv-iptv-zero": "auth",
+    "srv-xstream": "auth",
+    "srv-smart-iptv": "auth",
+    "srv-iptvnator": "auth",
+    "srv-stalker": "auth",
+    "srv-extreme-infinitv": "auth",
+    "srv-nuvio": "auth",
+    "srv-wizju": "auth",
+    "srv-iptv-stream": "auth",
+    "srv-iptv-restream": "auth",
+    "srv-open-tv": "auth",
+    "srv-ynotv": "auth",
+    "srv-tvapp": "auth",
 }
 
 
@@ -77,7 +91,12 @@ def main() -> None:
         ASTEROIDS / "styles.css",
         ASTEROIDS / "game.js",
     )
-    for path in (UI, CSS, RUNTIME_UI, SITES, PROJECTS, *asteroids_files):
+    checkers_files = (
+        CHECKERS_CROWNING / "index.html",
+        CHECKERS_CROWNING / "styles.css",
+        CHECKERS_CROWNING / "game.js",
+    )
+    for path in (UI, CSS, RUNTIME_UI, SITES, PROJECTS, *asteroids_files, *checkers_files):
         require(path.is_file(), f"missing {path}")
 
     ui_hash = sha256(UI)
@@ -88,7 +107,7 @@ def main() -> None:
     ui_text = UI.read_text(encoding="utf-8")
     css_text = CSS.read_text(encoding="utf-8")
     require(
-        '/assets/daveai-v6.css?v=20260725-game-runtime-2' in ui_text,
+        '/assets/daveai-v6.css?v=20260725-game-runtime-3' in ui_text,
         "UI does not reference the canonical responsive workspace stylesheet",
     )
     for selector in (
@@ -161,13 +180,27 @@ def main() -> None:
     project_doc = json.loads(PROJECTS.read_text(encoding="utf-8"))
     status_definitions = project_doc.get("statusDefinitions") or {}
     require(
-        {"live", "auth", "needs-proof", "needs-fix"} <= set(status_definitions),
+        {"live", "auth", "needs-proof", "historical", "partial-accepted"} <= set(status_definitions),
         "project status definitions are incomplete",
     )
     projects = project_doc.get("projects") or []
     require(len(projects) == 55, f"expected 55 catalog projects, found {len(projects)}")
     project_by_id = {project["id"]: project for project in projects}
     require(len(project_by_id) == 55, "duplicate project ids")
+    project_counts = Counter(project.get("status") for project in projects)
+    require(
+        project_counts
+        == Counter(
+            {
+                "live": 26,
+                "auth": 23,
+                "needs-proof": 4,
+                "historical": 1,
+                "partial-accepted": 1,
+            }
+        ),
+        f"bad project status counts: {dict(project_counts)}",
+    )
     for project_id, expected_status in EXPECTED_PROJECT_STATUS.items():
         project = project_by_id.get(project_id, {})
         actual = project.get("status")
@@ -187,7 +220,26 @@ def main() -> None:
         if project.get("cat") == "games" and project.get("status") == "live"
     }
     require(
-        live_games == {"srv-siege-td", "srv-td2", "srv-asteroids"},
+        live_games == {
+            "srv-siege-td",
+            "srv-td2",
+            "srv-asteroids",
+            "srv-arcade",
+            "srv-arcade-snake",
+            "srv-arcade-pacman",
+            "srv-arcade-tetris",
+            "srv-arcade-towerdefense",
+            "srv-game-snake",
+            "srv-game-pacman",
+            "srv-game-tictactoe",
+            "srv-game-tictactoe-ai",
+            "srv-game-chess",
+            "srv-game-checkers",
+            "srv-game-breakout",
+            "srv-game-memory",
+            "srv-game-wheel-hangman",
+            "srv-game-checkers-crowning",
+        },
         f"unexpected live game set: {sorted(live_games)}",
     )
     require(
@@ -206,6 +258,9 @@ def main() -> None:
                 "live_games": sorted(live_games),
                 "asteroids_sha256": {
                     path.name: sha256(path) for path in asteroids_files
+                },
+                "checkers_crowning_sha256": {
+                    path.name: sha256(path) for path in checkers_files
                 },
                 "critical_project_statuses": EXPECTED_PROJECT_STATUS,
             },

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-release="20260725-game-runtime-3">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkers Crowning — DaveAI Games</title>
+  <link rel="stylesheet" href="./styles.css?v=20260725-game-runtime-3">
+</head>
+<body data-release="20260725-game-runtime-3">
+  <main class="shell">
+    <section class="hero" aria-labelledby="game-title">
+      <p class="eyebrow">DaveAI verified game</p>
+      <h1 id="game-title">Checkers Crowning</h1>
+      <p class="lede">Move diagonally, jump captures, and crown pieces that reach the far edge.</p>
+    </section>
+
+    <section class="scorebar" aria-label="Game state">
+      <div>
+        <span class="label">Turn</span>
+        <strong id="turn-label">Red</strong>
+      </div>
+      <div>
+        <span class="label">Moves</span>
+        <strong id="move-count">0</strong>
+      </div>
+      <div>
+        <span class="label">Crowns</span>
+        <strong id="crown-count">0</strong>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Red to move.</p>
+
+    <div id="board" class="board" role="grid" aria-label="Checkers board"></div>
+
+    <div class="actions">
+      <button id="reset-game" type="button">New Game</button>
+      <button id="crown-proof" type="button">Crown Proof Setup</button>
+    </div>
+
+    <p class="help">Click one of your pieces, then click a highlighted square. Kings can move both directions.</p>
+  </main>
+
+  <script src="./game.js?v=20260725-game-runtime-3"></script>
+</body>
+</html>
