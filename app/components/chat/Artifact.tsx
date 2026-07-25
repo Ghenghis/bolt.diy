@@ -1,7 +1,7 @@
 import { useStore } from '@nanostores/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { computed } from 'nanostores';
-import { memo, useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { createHighlighter, type BundledLanguage, type BundledTheme, type HighlighterGeneric } from 'shiki';
 import type { ActionState } from '~/lib/runtime/action-runner';
 import { workbenchStore } from '~/lib/stores/workbench';
@@ -27,7 +27,6 @@ interface ArtifactProps {
 }
 
 export const Artifact = memo(({ artifactId }: ArtifactProps) => {
-  const userToggledActions = useRef(false);
   const [showActions, setShowActions] = useState(false);
   const [allActionFinished, setAllActionFinished] = useState(false);
 
@@ -45,15 +44,10 @@ export const Artifact = memo(({ artifactId }: ArtifactProps) => {
   );
 
   const toggleActions = () => {
-    userToggledActions.current = true;
-    setShowActions(!showActions);
+    setShowActions((visible) => !visible);
   };
 
   useEffect(() => {
-    if (actions.length && !showActions && !userToggledActions.current) {
-      setShowActions(true);
-    }
-
     if (actions.length !== 0 && artifact.type === 'bundled') {
       const finished = !actions.find(
         (action) => action.status !== 'complete' && !(action.type === 'start' && action.status === 'running'),
@@ -89,13 +83,11 @@ export const Artifact = memo(({ artifactId }: ArtifactProps) => {
             }}
           >
             <div className="px-5 p-3.5 w-full text-left">
-              <div className="w-full text-bolt-elements-textPrimary font-medium leading-5 text-sm">
-                {/* Use the dynamic title here */}
+              <div className="w-full text-bolt-elements-textPrimary font-medium leading-5 text-sm flex items-center gap-2">
+                <div className="i-ph:layout-duotone text-bolt-elements-textSecondary" />
                 {dynamicTitle}
               </div>
-              <div className="w-full w-full text-bolt-elements-textSecondary text-xs mt-0.5">
-                Click to open Workbench
-              </div>
+              <div className="w-full text-bolt-elements-textSecondary text-xs mt-0.5">Open in Action Window</div>
             </div>
           </button>
           {artifact.type !== 'bundled' && <div className="bg-bolt-elements-artifacts-borderColor w-[1px]" />}
@@ -147,6 +139,10 @@ export const Artifact = memo(({ artifactId }: ArtifactProps) => {
               <div className="bg-bolt-elements-artifacts-borderColor h-[1px]" />
 
               <div className="p-5 text-left bg-bolt-elements-actions-background">
+                <div className="text-xs text-bolt-elements-textTertiary uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                  <div className="i-ph:terminal-window text-xs" />
+                  Build / Tool Log
+                </div>
                 <ActionList actions={actions} />
               </div>
             </motion.div>

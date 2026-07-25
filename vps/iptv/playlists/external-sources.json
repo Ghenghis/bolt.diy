@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "name": "Link4TV",
+      "url": "http://link4tv.me:80/playlist/DAVE8374@/LAZSK92383@/m3u",
+      "type": "m3u",
+      "enabled": true,
+      "epg": null,
+      "refresh_interval": 3600
+    }
+  ]
+}

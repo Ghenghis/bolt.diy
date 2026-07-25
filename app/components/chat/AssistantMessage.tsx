@@ -180,11 +180,19 @@ export const AssistantMessage = memo(
           {content}
         </Markdown>
         {toolInvocations && toolInvocations.length > 0 && (
-          <ToolInvocations
-            toolInvocations={toolInvocations}
-            toolCallAnnotations={toolCallAnnotations}
-            addToolResult={addToolResult}
-          />
+          <div className="mt-3 border border-bolt-elements-borderColor rounded-lg overflow-hidden">
+            <div className="px-3 py-1.5 bg-bolt-elements-background-depth-3 border-b border-bolt-elements-borderColor flex items-center gap-1.5">
+              <div className="i-ph:terminal-window text-xs text-bolt-elements-textTertiary" />
+              <span className="text-xs text-bolt-elements-textTertiary uppercase tracking-wider">Tool Calls</span>
+            </div>
+            <div className="bg-bolt-elements-actions-background">
+              <ToolInvocations
+                toolInvocations={toolInvocations}
+                toolCallAnnotations={toolCallAnnotations}
+                addToolResult={addToolResult}
+              />
+            </div>
+          </div>
         )}
       </div>
     );

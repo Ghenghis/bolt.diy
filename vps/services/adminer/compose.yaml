@@ -1,0 +1,17 @@
+services:
+  adminer:
+    image: adminer:5.5.0-standalone
+    container_name: daveai-adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: bolt-diy-postgres
+      ADMINER_DESIGN: nette
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks:
+      - bolt-diy
+
+networks:
+  bolt-diy:
+    name: boltdiy_bolt-diy-network
+    external: true

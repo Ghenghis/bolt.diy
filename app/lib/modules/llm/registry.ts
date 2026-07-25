@@ -18,7 +18,16 @@ import XAIProvider from './providers/xai';
 import HyperbolicProvider from './providers/hyperbolic';
 import AmazonBedrockProvider from './providers/amazon-bedrock';
 import GithubProvider from './providers/github';
+import AzureProvider from './providers/azure';
+import CloudflareProvider from './providers/cloudflare';
+import LlamaCppProvider from './providers/llamacpp';
+import MiniMaxProvider from './providers/minimax';
 import MoonshotProvider from './providers/moonshot';
+import NovitaProvider from './providers/novita';
+import NvidiaProvider from './providers/nvidia';
+import ReplicateProvider from './providers/replicate';
+import ScalewayProvider from './providers/scaleway';
+import SiliconFlowProvider from './providers/siliconflow';
 import ZaiProvider from './providers/z-ai';
 
 export {
@@ -43,5 +52,14 @@ export {
   LMStudioProvider,
   AmazonBedrockProvider,
   GithubProvider,
+  AzureProvider,
+  CloudflareProvider,
+  LlamaCppProvider,
+  MiniMaxProvider,
+  NovitaProvider,
+  NvidiaProvider,
+  ReplicateProvider,
+  ScalewayProvider,
+  SiliconFlowProvider,
   ZaiProvider,
 };

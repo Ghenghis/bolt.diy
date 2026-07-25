@@ -1,0 +1,11 @@
+# Authelia Users Database for DaveAI.tech
+# Passwords must be hashed - use: docker run authelia/authelia:4.38 authelia crypto hash generate argon2 --password 'YOUR_PASSWORD'
+
+users:
+  daveai:
+    displayname: "DaveAI Admin"
+    password: "$argon2id$v=19$m=65536,t=3,p=4$PLACEHOLDER_HASH"
+    email: admin@daveai.tech
+    groups:
+      - admins
+      - users

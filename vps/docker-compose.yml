@@ -1,0 +1,218 @@
+version: '3.8'
+
+services:
+  # ============================================
+  # CORE AI/LLM SERVICES
+  # ============================================
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    container_name: litellm-proxy
+    ports:
+      - "4000:4000"
+    environment:
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY:-sk-litellm}
+      - DATABASE_URL=${DATABASE_URL:-postgresql://user:pass@postgres:5432/litellm}
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml
+    command: --config /app/config.yaml --port 4000
+    restart: unless-stopped
+    networks:
+      - daveai-network
+    depends_on:
+      - postgres
+
+  # ============================================
+  # DATABASE
+  # ============================================
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: daveai-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-daveai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
+      POSTGRES_DB: ${POSTGRES_DB:-daveai}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: daveai-redis
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # MONITORING
+  # ============================================
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: daveai-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASS:-admin}
+      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-simple-json-datasource
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
+      - ./grafana/datasources:/etc/grafana/provisioning/datasources
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: daveai-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # DATABASE ADMIN
+  # ============================================
+
+  adminer:
+    image: adminer:latest
+    container_name: daveai-adminer
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # GIT SERVER
+  # ============================================
+
+  gitea:
+    image: gitea/gitea:latest
+    container_name: daveai-gitea
+    ports:
+      - "3301:3000"
+      - "222:22"
+    environment:
+      - USER_UID=1000
+      - USER_GID=1000
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=postgres:5432
+      - GITEA__database__NAME=gitea
+      - GITEA__database__USER=daveai
+      - GITEA__database__PASSWD=${POSTGRES_PASSWORD:-changeme}
+    volumes:
+      - gitea-data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    restart: unless-stopped
+    networks:
+      - daveai-network
+    depends_on:
+      - postgres
+
+  # ============================================
+  # DOCUMENTATION
+  # ============================================
+
+  docs:
+    image: squidfunk/mkdocs-material:latest
+    container_name: daveai-docs
+    ports:
+      - "3100:8000"
+    volumes:
+      - ./docs:/docs:ro
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # APPS PORTAL
+  # ============================================
+
+  apps-portal:
+    image: nginx:alpine
+    container_name: daveai-apps
+    ports:
+      - "3200:80"
+    volumes:
+      - ./apps-portal:/usr/share/nginx/html:ro
+      - ./apps-portal/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # IPTV/STREAMING
+  # ============================================
+
+  iptv-restream:
+    build: ./iptv
+    container_name: iptv-restream
+    ports:
+      - "3103:80"
+      - "5000:5000"
+    volumes:
+      - iptv-data:/data
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # VOICE/TTS
+  # ============================================
+
+  edge-tts:
+    build: ./voice
+    container_name: daveai-tts
+    ports:
+      - "5050:5050"
+    environment:
+      - PORT=5050
+    restart: unless-stopped
+    networks:
+      - daveai-network
+
+  # ============================================
+  # UTILITIES
+  # ============================================
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: daveai-watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 3600 --cleanup
+    restart: unless-stopped
+
+networks:
+  daveai-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  redis-data:
+  grafana-data:
+  prometheus-data:
+  gitea-data:
+  iptv-data:

@@ -1,0 +1,255 @@
+{
+  "schema": "daveai-route-truth-proof/v1",
+  "checkedAt": "2026-07-25T03:28:57.459Z",
+  "sitesConfigSha256": "25569609d2e0708212a0d2d3e58cf4176d04e8f023b97a9f40f85cbddbfbc55c",
+  "counts": {
+    "live": 14,
+    "auth": 8
+  },
+  "passed": true,
+  "failed": [],
+  "results": [
+    {
+      "domain": "daveai.tech",
+      "label": "live",
+      "url": "https://daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://daveai.tech/",
+      "latencyMs": 495,
+      "passed": true
+    },
+    {
+      "domain": "auth.daveai.tech",
+      "label": "live",
+      "url": "https://auth.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://auth.daveai.tech/",
+      "latencyMs": 369,
+      "passed": true
+    },
+    {
+      "domain": "api.daveai.tech",
+      "label": "live",
+      "url": "https://api.daveai.tech/health",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://api.daveai.tech/health",
+      "latencyMs": 337,
+      "passed": true
+    },
+    {
+      "domain": "voice.daveai.tech",
+      "label": "live",
+      "url": "https://voice.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://voice.daveai.tech/",
+      "latencyMs": 403,
+      "passed": true
+    },
+    {
+      "domain": "ai.daveai.tech",
+      "label": "live",
+      "url": "https://ai.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://ai.daveai.tech/",
+      "latencyMs": 394,
+      "passed": true
+    },
+    {
+      "domain": "llm.daveai.tech",
+      "label": "live",
+      "url": "https://llm.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://llm.daveai.tech/",
+      "latencyMs": 346,
+      "passed": true
+    },
+    {
+      "domain": "openhands.daveai.tech",
+      "label": "live",
+      "url": "https://openhands.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://openhands.daveai.tech/",
+      "latencyMs": 390,
+      "passed": true
+    },
+    {
+      "domain": "diy.daveai.tech",
+      "label": "auth",
+      "url": "https://diy.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://diy.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://diy.daveai.tech/",
+      "latencyMs": 236,
+      "passed": true
+    },
+    {
+      "domain": "dev.daveai.tech",
+      "label": "auth",
+      "url": "https://dev.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://dev.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://dev.daveai.tech/",
+      "latencyMs": 353,
+      "passed": true
+    },
+    {
+      "domain": "staging.daveai.tech",
+      "label": "auth",
+      "url": "https://staging.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://staging.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://staging.daveai.tech/",
+      "latencyMs": 259,
+      "passed": true
+    },
+    {
+      "domain": "docs.daveai.tech",
+      "label": "live",
+      "url": "https://docs.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://daveai.tech/docs/ROADMAP.md",
+      "finalHttpStatus": 200,
+      "finalUrl": "https://daveai.tech/docs/ROADMAP.md",
+      "latencyMs": 975,
+      "passed": true
+    },
+    {
+      "domain": "git.daveai.tech",
+      "label": "auth",
+      "url": "https://git.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://git.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://git.daveai.tech/",
+      "latencyMs": 394,
+      "passed": true
+    },
+    {
+      "domain": "db.daveai.tech",
+      "label": "auth",
+      "url": "https://db.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://db.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://db.daveai.tech/",
+      "latencyMs": 226,
+      "passed": true
+    },
+    {
+      "domain": "monitor.daveai.tech",
+      "label": "auth",
+      "url": "https://monitor.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://monitor.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://monitor.daveai.tech/",
+      "latencyMs": 362,
+      "passed": true
+    },
+    {
+      "domain": "hermestv.daveai.tech",
+      "label": "live",
+      "url": "https://hermestv.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://hermestv.daveai.tech/",
+      "latencyMs": 351,
+      "passed": true
+    },
+    {
+      "domain": "iptv.daveai.tech",
+      "label": "live",
+      "url": "https://iptv.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://iptv.daveai.tech/",
+      "latencyMs": 389,
+      "passed": true
+    },
+    {
+      "domain": "hermes-webui.daveai.tech",
+      "label": "live",
+      "url": "https://hermes-webui.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://hermes-webui.daveai.tech/",
+      "finalHttpStatus": 200,
+      "finalUrl": "https://auth.daveai.tech/?rd=https://hermes-webui.daveai.tech/",
+      "latencyMs": 671,
+      "passed": true
+    },
+    {
+      "domain": "apps.daveai.tech",
+      "label": "live",
+      "url": "https://apps.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://apps.daveai.tech/login?return_to=https://apps.daveai.tech/",
+      "finalHttpStatus": 200,
+      "finalUrl": "https://apps.daveai.tech/login?return_to=https://apps.daveai.tech/",
+      "latencyMs": 691,
+      "passed": true
+    },
+    {
+      "domain": "fleet.daveai.tech",
+      "label": "auth",
+      "url": "https://fleet.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://fleet.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://fleet.daveai.tech/",
+      "latencyMs": 415,
+      "passed": true
+    },
+    {
+      "domain": "ws.daveai.tech",
+      "label": "live",
+      "url": "https://ws.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://ws.daveai.tech/",
+      "latencyMs": 412,
+      "passed": true
+    },
+    {
+      "domain": "game.daveai.tech",
+      "label": "auth",
+      "url": "https://game.daveai.tech",
+      "httpStatus": 302,
+      "location": "https://auth.daveai.tech/?rd=https://game.daveai.tech/",
+      "finalHttpStatus": 302,
+      "finalUrl": "https://game.daveai.tech/",
+      "latencyMs": 383,
+      "passed": true
+    },
+    {
+      "domain": "hermes3d.daveai.tech",
+      "label": "live",
+      "url": "https://hermes3d.daveai.tech",
+      "httpStatus": 200,
+      "location": null,
+      "finalHttpStatus": 200,
+      "finalUrl": "https://hermes3d.daveai.tech/",
+      "latencyMs": 414,
+      "passed": true
+    }
+  ]
+}

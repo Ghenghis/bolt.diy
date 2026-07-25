@@ -11,6 +11,9 @@ dotenv.config({ path: '.env.local' });
 dotenv.config({ path: '.env' });
 dotenv.config();
 
+// Get port from environment or use default
+const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 5173;
+
 export default defineConfig((config) => {
   return {
     define: {
@@ -18,6 +21,10 @@ export default defineConfig((config) => {
     },
     build: {
       target: 'esnext',
+    },
+    server: {
+      port: PORT,
+      strictPort: false, // Allow fallback if port is in use
     },
     plugins: [
       nodePolyfills({

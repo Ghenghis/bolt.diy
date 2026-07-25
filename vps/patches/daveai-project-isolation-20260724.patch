@@ -1,0 +1,67 @@
+diff --git a/brain_db_api.py b/brain_db_api.py
+--- a/brain_db_api.py
++++ b/brain_db_api.py
+@@ -6,4 +6,7 @@
+ import json, os, subprocess
+ from datetime import datetime
+-from fastapi import APIRouter, HTTPException, Request
++from typing import Optional
++from fastapi import APIRouter, Depends, HTTPException, Request
++from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+ from brain_db import get_db, log_event
++from brain_users import get_user_from_token
+@@ -11,3 +14,16 @@
+ router = APIRouter(prefix="/db", tags=["db-api"])
++user_security = HTTPBearer(auto_error=False)
++
++
++def require_authenticated_user(
++    creds: Optional[HTTPAuthorizationCredentials] = Depends(user_security),
++) -> dict:
++    """Resolve the signed-in user without trusting client-supplied identity."""
++    if not creds or not creds.credentials:
++        raise HTTPException(status_code=401, detail="Authentication required")
++    user = get_user_from_token(creds.credentials)
++    if not user:
++        raise HTTPException(status_code=401, detail="Invalid or expired token")
++    return user
+
+ # ── Schema ────────────────────────────────────────────────────────────────────
+@@ -244,3 +260,3 @@
+ @router.post("/projects")
+-async def save_project(body: dict):
+-    uid = body.get("user_id")
++async def save_project(body: dict, user: dict = Depends(require_authenticated_user)):
++    uid = user["user_id"]
+@@ -259,8 +275,16 @@
+     return {"id": pid, "name": name, "url": url, "category": category, "status": status}
+
+ @router.get("/projects")
+-async def list_projects():
++async def list_projects(user: dict = Depends(require_authenticated_user)):
+     db = get_db()
+-    rows = db.execute("SELECT * FROM dv_projects ORDER BY created_at DESC").fetchall()
++    if user.get("role") == "admin":
++        rows = db.execute(
++            "SELECT * FROM dv_projects ORDER BY created_at DESC"
++        ).fetchall()
++    else:
++        rows = db.execute(
++            "SELECT * FROM dv_projects WHERE user_id=? ORDER BY created_at DESC",
++            (user["user_id"],),
++        ).fetchall()
+     db.close()
+     return [dict(r) for r in rows]
+
+diff --git a/daveai-ui-v6.html b/daveai-ui-v6.html
+--- a/daveai-ui-v6.html
++++ b/daveai-ui-v6.html
+@@ -9295,7 +9295,7 @@
+     async function _dbFetch(path, opts = {}) {
+       try {
+         const r = await fetch(_DB_BASE + path, {
+-          headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
++          headers: { 'Content-Type': 'application/json', ...authHeaders(), ...(opts.headers || {}) },
+           ...opts
+         });
+         if (!r.ok) return null;
