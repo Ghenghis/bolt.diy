@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="DaveAI Asteroids — a responsive keyboard and touch canvas game.">
+  <title>DaveAI Asteroids</title>
+  <link rel="stylesheet" href="./styles.css?v=20260725-game-runtime-1">
+</head>
+<body data-release="20260725-game-runtime-1">
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">DaveAI Arcade</p>
+        <h1>Asteroids</h1>
+      </div>
+      <div class="hud" aria-label="Game status">
+        <span>Score <strong id="score">0</strong></span>
+        <span>Lives <strong id="lives">3</strong></span>
+        <span>Wave <strong id="level">1</strong></span>
+      </div>
+    </header>
+
+    <section class="game-stage" aria-labelledby="game-title">
+      <h2 id="game-title" class="visually-hidden">DaveAI Asteroids game area</h2>
+      <canvas id="game-canvas" width="960" height="540" tabindex="0"
+        aria-label="Asteroids game canvas. Use left and right arrows to rotate, up arrow to thrust, and Space to fire."></canvas>
+      <div class="game-message" id="game-message" aria-live="polite">
+        <span class="message-kicker">Mission ready</span>
+        <strong id="message-title">Clear the asteroid field</strong>
+        <span id="message-copy">Use the keyboard, pointer, or touch controls below.</span>
+        <button type="button" class="primary-action" id="start-game">Start mission</button>
+      </div>
+    </section>
+
+    <div class="game-actions">
+      <button type="button" id="pause-game" disabled>Pause</button>
+      <button type="button" id="restart-game">Restart</button>
+      <span id="runtime-status" role="status">Ready</span>
+    </div>
+
+    <div class="touch-controls" aria-label="Game controls">
+      <button type="button" data-control="ArrowLeft" aria-label="Rotate left">↺</button>
+      <button type="button" data-control="ArrowUp" aria-label="Thrust">▲</button>
+      <button type="button" data-control="ArrowRight" aria-label="Rotate right">↻</button>
+      <button type="button" data-control="Space" class="fire-control">Fire</button>
+    </div>
+
+    <p class="control-help">
+      <kbd>←</kbd><kbd>→</kbd> rotate
+      <span aria-hidden="true">·</span>
+      <kbd>↑</kbd> thrust
+      <span aria-hidden="true">·</span>
+      <kbd>Space</kbd> fire
+      <span aria-hidden="true">·</span>
+      <kbd>P</kbd> pause
+    </p>
+  </main>
+  <script src="./game.js?v=20260725-game-runtime-1"></script>
+</body>
+</html>

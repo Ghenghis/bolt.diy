@@ -4083,6 +4083,10 @@
       flex-direction: column;
       justify-content: center;
       gap: 4px;
+      appearance: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
     }
 
     .game-card:hover {
@@ -4129,6 +4133,9 @@
       background: rgba(255, 255, 255, 0.2);
       cursor: pointer;
       transition: all 0.2s;
+      appearance: none;
+      border: 0;
+      padding: 0;
     }
 
     .carousel-dot:hover {

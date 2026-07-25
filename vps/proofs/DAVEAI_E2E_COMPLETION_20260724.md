@@ -3,25 +3,28 @@
 - Date: 2026-07-25
 - Production: https://daveai.tech/
 - Brain: healthy, version 4.0.0
-- Canonical UI source SHA-256: `141ab2238f0d487ec434fe68dbc16e0e0403ed237cb133ac229688bca7e4b71e`
-- Canonical CSS source SHA-256: `bca841c9633c7ef3420865fbdf41872ef4cd4130f71004842aa084b4f2246392`
-- Last verified production UI SHA-256: `141ab2238f0d487ec434fe68dbc16e0e0403ed237cb133ac229688bca7e4b71e`
-- Last verified production CSS SHA-256: `bca841c9633c7ef3420865fbdf41872ef4cd4130f71004842aa084b4f2246392`
-- Accessibility deployment backup: `/opt/daveai/backups/20260725T120104Z-runtime-history-a11y`
+- Canonical UI source SHA-256: `5f16e88fce3d577571fe885a1842a402f74a1e95103102ec3b76138553361bbc`
+- Canonical CSS source SHA-256: `42e4bcd73a92b1ea5ddaac0d61943fe7ba7b7539024b3847e81f5b94fc8ec164`
+- Canonical project catalog SHA-256: `1e77e1b555d3208bee78262202c5e21f3a03cf36d241bfdd827afd375cb6df8d`
+- Canonical Asteroids HTML SHA-256: `51400b7a05d2af8fb2cef5f5bbd6a1916a46e1320083ffa9dccd5cb30ebadb3c`
+- Canonical Asteroids CSS SHA-256: `3d3ec9e8c7dcbb5dd48fc386c1b727adc8e5387f891a81b0b5baed427058245a`
+- Canonical Asteroids JS SHA-256: `bd67ba56667338db78b8fa95f1442574f7287ec4902645a823768456a1d3602d`
+- Game-runtime deployment backup: `/opt/daveai/backups/20260725T133430Z-game-runtime`
 
 ## Outcome
 
 The DaveAI website shell, project-building workflow, voice workflow, files
 workspace, agent routing, approval gates, project isolation, and production
-preview path have completed their final end-to-end pass. No known website-level
-wiring defect remains in the audited surfaces.
+preview path completed their end-to-end pass for the audited surfaces. The
+2026-07-25 game-runtime repair below supersedes earlier carousel/game wording
+that proved selection/accessibility but not playable runtime behavior.
 
 The root page and V6 page contain the same deployed HTML. The Brain reports 120
 live runtime tools and four agents: Supervisor, Coder, Asset, and QA.
 
-The production UI is byte-identical to both canonical repository copies. The
-accessibility follow-up below is deployed with matching production hashes and
-the `20260725-accessibility-1` stylesheet release key.
+The deployed origin UI is byte-identical to both canonical repository copies.
+The game-runtime follow-up below is deployed with matching production hashes
+and the `20260725-game-runtime-1` stylesheet release key.
 
 Cloudflare injects a per-request challenge/beacon block into the public HTML
 response. The origin files match the canonical UI hash above exactly; removing
@@ -31,6 +34,65 @@ response reproduces the same hash.
 A source-of-truth verifier blocks deployment when the UI copies, the responsive
 stylesheet contract, Sites truth, critical project statuses, mode/workspace
 state rules, or status-label contrast drift.
+
+## Game Runtime Repair
+
+The 2026-07-25 game-runtime release fixed the production symptom where game
+cards could be selected but did not actually launch a playable game.
+
+- Carousel cards are native buttons and activation calls
+  `launchCarouselGame(index)`, which selects the card and immediately launches
+  the selected project through the existing preview path.
+- Auth-gated projects and `launchMode: "external"` entries open through a
+  same-origin launch fallback instead of being trapped in the Action Window
+  iframe.
+- DaveAI Asteroids was rebuilt as a source-backed canvas game under
+  `games/asteroids/` with keyboard, pointer, touch, pause, restart, and
+  diagnostics support.
+- The old malformed Asteroids public bundle path now returns 404; the
+  deploy-time backup is
+  `/opt/daveai/backups/20260725T133430Z-game-runtime`.
+
+Production browser proof collected during this release:
+
+- DaveAI Asteroids launched from the production shell into
+  `https://daveai.tech/games/asteroids/index.html`; after Start, ArrowRight,
+  Space, and Pause, diagnostics reported `ready=true`, `running=true`,
+  `paused=true`, `inputs=3`, `shots=1`, and `last=fire`. The visual snapshot
+  showed the canvas scene with ship, asteroids, and score movement after a
+  bullet hit.
+- Daves Siege TD launched from the production shell into
+  `https://daveai.tech/games/daves-siege-td/index.html`, booted, and reached
+  the campaign/stage-selection flow without console errors or warnings.
+- DaveAI TD2 launched from the production shell into
+  `https://daveai.tech/games/daveai-td2/index.html`, loaded its Phaser/WebGL
+  canvas, and accepted the Play -> World -> Level -> Next Wave path to Wave
+  1/3 without console errors or warnings.
+- DaveAI Dev did not embed the protected origin. The Action Window showed the
+  same-origin launch fallback with an `Open Project` link targeting
+  `https://dev.daveai.tech/` and `rel="noopener"`. Automated browser popup
+  observation did not show a spawned tab, so the durable proof is the fallback
+  link semantics plus the direct route headers below.
+
+Direct protected-route facts collected on 2026-07-25 13:44:59 GMT:
+
+- `https://dev.daveai.tech/` returned HTTP 302 to
+  `https://auth.daveai.tech/?rd=https://dev.daveai.tech/` with
+  `x-frame-options: DENY`.
+- `https://game.daveai.tech/` returned HTTP 302 to
+  `https://auth.daveai.tech/?rd=https://game.daveai.tech/` with
+  `x-frame-options: SAMEORIGIN`.
+
+Final production contract verification passed with:
+
+```powershell
+node vps/verify-game-runtime-contract.cjs --base-url https://daveai.tech
+```
+
+The verifier reported `source pass`, `production.status pass`, a known
+`cloudflare-jsd-normalized` public HTML transform, exact production CSS/catalog
+hashes, and a normalized production Asteroids HTML hash matching the canonical
+source.
 
 ## Responsive Workspace Completion
 
@@ -80,8 +142,10 @@ dynamic-ID audit.
   zero unresolved IDs, zero unnamed buttons, zero non-keyboard targets, and
   zero non-keyboard dynamic click fragments.
 - Production keyboard verification passed for the Tools tab, prompt
-  suggestion, preview device switcher, game carousel, and Voice Studio Presets
-  tab. The runtime follow-up also passed Enter replay for normal history and
+  suggestion, preview device switcher, game carousel selection/focus behavior,
+  and Voice Studio Presets tab. The game-carousel launch/runtime proof was
+  completed later in the 2026-07-25 game-runtime repair. The runtime follow-up
+  also passed Enter replay for normal history and
   Space replay for filtered history. The final rendered DOM contained zero
   non-keyboard click targets and zero unnamed buttons. Desktop mode was
   restored, Voice Studio was closed, and the final browser console contained
@@ -146,6 +210,12 @@ Projects now uses the same hostname truth. DaveAI Dev, Staging, and DIY display
 contains only three unique live projects and no protected or duplicate card.
 The Sites panel renders all 22 catalog rows with readable, distinct live and
 auth badges.
+
+The project catalog also carries product-proof states beyond Sites route
+labels: `needs-proof`, `needs-fix`, `provider-ready`, `partial-accepted`, and
+`historical`. These are not synonyms for failed HTTP routes. They mean the
+route or source has been discovered but still needs product-specific runtime
+acceptance before it can be treated as a working project.
 
 ## Nine-Service Completion
 
@@ -229,6 +299,12 @@ authenticated user's project workspace.
 - `20260724-files-editor.png`
 - `20260724-voice-project.png`
 - `20260724-voice-build-prompt.mp3`
+- `DAVEAI_GAME_RUNTIME_REPAIR_20260725.md`
+
+The 2026-07-25 game-runtime visual snapshots were captured in the Codex
+production browser run and recorded as observed scene facts in
+`DAVEAI_GAME_RUNTIME_REPAIR_20260725.md`; no new PNG snapshot files were added
+to the repository for that run.
 
 Hash-chained evidence ledger entries:
 
@@ -241,10 +317,12 @@ Hash-chained evidence ledger entries:
 
 Latest release rollback:
 
-`/opt/daveai/backups/20260725T024344Z-canonical-state-contrast`
+`/opt/daveai/backups/20260725T133430Z-game-runtime`
 
 Additional focused rollback points:
 
+- `/opt/daveai/backups/20260725T120104Z-runtime-history-a11y`
+- `/opt/daveai/backups/20260725T024344Z-canonical-state-contrast`
 - `/opt/daveai/backups/20260725T023935Z-canvas-mode-state`
 - `/opt/daveai/backups/20260724T220259Z-canonical-source-catalogs`
 - `/opt/daveai/backups/20260724T200634Z-carousel-project-truth`

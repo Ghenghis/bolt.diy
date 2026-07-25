@@ -20,6 +20,7 @@ RUNTIME_UI = (
 )
 SITES = ROOT / "daveai-sites-config.json"
 PROJECTS = ROOT / "daveai-project-catalog.json"
+ASTEROIDS = ROOT / "games" / "asteroids"
 
 EXPECTED_SOON: set[str] = set()
 EXPECTED_AUTH = {
@@ -69,7 +70,12 @@ def require(condition: bool, message: str) -> None:
 
 
 def main() -> None:
-    for path in (UI, CSS, RUNTIME_UI, SITES, PROJECTS):
+    asteroids_files = (
+        ASTEROIDS / "index.html",
+        ASTEROIDS / "styles.css",
+        ASTEROIDS / "game.js",
+    )
+    for path in (UI, CSS, RUNTIME_UI, SITES, PROJECTS, *asteroids_files):
         require(path.is_file(), f"missing {path}")
 
     ui_hash = sha256(UI)
@@ -80,7 +86,7 @@ def main() -> None:
     ui_text = UI.read_text(encoding="utf-8")
     css_text = CSS.read_text(encoding="utf-8")
     require(
-        '/assets/daveai-v6.css?v=20260725-accessibility-1' in ui_text,
+        '/assets/daveai-v6.css?v=20260725-game-runtime-1' in ui_text,
         "UI does not reference the canonical responsive workspace stylesheet",
     )
     for selector in (
@@ -151,16 +157,41 @@ def main() -> None:
     )
 
     project_doc = json.loads(PROJECTS.read_text(encoding="utf-8"))
+    status_definitions = project_doc.get("statusDefinitions") or {}
+    require(
+        {"live", "auth", "needs-proof", "needs-fix"} <= set(status_definitions),
+        "project status definitions are incomplete",
+    )
     projects = project_doc.get("projects") or []
     require(len(projects) == 55, f"expected 55 catalog projects, found {len(projects)}")
     project_by_id = {project["id"]: project for project in projects}
     require(len(project_by_id) == 55, "duplicate project ids")
     for project_id, expected_status in EXPECTED_PROJECT_STATUS.items():
-        actual = project_by_id.get(project_id, {}).get("status")
+        project = project_by_id.get(project_id, {})
+        actual = project.get("status")
         require(
             actual == expected_status,
             f"{project_id} expected {expected_status}, found {actual}",
         )
+        if expected_status == "auth":
+            require(
+                project.get("launchMode") == "external",
+                f"{project_id} auth target must launch externally",
+            )
+
+    live_games = {
+        project["id"]
+        for project in projects
+        if project.get("cat") == "games" and project.get("status") == "live"
+    }
+    require(
+        live_games == {"srv-siege-td", "srv-td2", "srv-asteroids"},
+        f"unexpected live game set: {sorted(live_games)}",
+    )
+    require(
+        all(project_by_id[project_id].get("embed") is True for project_id in live_games),
+        "runtime-proven games must be same-origin embeddable",
+    )
 
     print(
         json.dumps(
@@ -170,6 +201,10 @@ def main() -> None:
                 "css_sha256": css_hash,
                 "sites": dict(sorted(counts.items())),
                 "projects": len(projects),
+                "live_games": sorted(live_games),
+                "asteroids_sha256": {
+                    path.name: sha256(path) for path in asteroids_files
+                },
                 "critical_project_statuses": EXPECTED_PROJECT_STATUS,
             },
             indent=2,
